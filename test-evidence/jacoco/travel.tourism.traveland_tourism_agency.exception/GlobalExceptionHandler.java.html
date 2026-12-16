@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>GlobalExceptionHandler.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">traveland-tourism-agency</a> &gt; <a href="index.source.html" class="el_package">travel.tourism.traveland_tourism_agency.exception</a> &gt; <span class="el_source">GlobalExceptionHandler.java</span></div><h1>GlobalExceptionHandler.java</h1><pre class="source lang-java linenums">package travel.tourism.traveland_tourism_agency.exception;
+
+import java.time.format.DateTimeParseException;
+import java.util.Arrays;
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.validation.FieldError;
+import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.MissingServletRequestParameterException;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.HandlerMethodValidationException;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
+
+import jakarta.validation.ConstraintViolationException;
+
+/**
+ * Turns validation and parsing problems into a consistent JSON error body
+ * (REQ-SF11, REQ-SF22, REQ-SF26, REQ-SF37, REQ-SF40, REQ-SF42).
+ */
+@RestControllerAdvice
+<span class="fc" id="L27">public class GlobalExceptionHandler {</span>
+
+    @ExceptionHandler(ApiException.class)
+    public ResponseEntity&lt;ApiError&gt; handleApi(ApiException ex) {
+<span class="fc" id="L31">        return build(ex.getStatus(), ex.getMessage(), ex.getErrors());</span>
+    }
+
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity&lt;ApiError&gt; handleBodyValidation(MethodArgumentNotValidException ex) {
+<span class="fc" id="L36">        Map&lt;String, String&gt; errors = new LinkedHashMap&lt;&gt;();</span>
+<span class="fc bfc" id="L37" title="All 2 branches covered.">        for (FieldError fe : ex.getBindingResult().getFieldErrors()) {</span>
+<span class="fc" id="L38">            errors.putIfAbsent(fe.getField(), fe.getDefaultMessage());</span>
+<span class="fc" id="L39">        }</span>
+<span class="fc" id="L40">        ex.getBindingResult().getGlobalErrors()</span>
+<span class="pc" id="L41">                .forEach(ge -&gt; errors.putIfAbsent(ge.getObjectName(), ge.getDefaultMessage()));</span>
+<span class="fc" id="L42">        return build(HttpStatus.BAD_REQUEST, &quot;Validation failed&quot;, errors);</span>
+    }
+
+    @ExceptionHandler(HandlerMethodValidationException.class)
+    public ResponseEntity&lt;ApiError&gt; handleParamValidation(HandlerMethodValidationException ex) {
+<span class="nc" id="L47">        Map&lt;String, String&gt; errors = new LinkedHashMap&lt;&gt;();</span>
+<span class="nc" id="L48">        ex.getParameterValidationResults().forEach(r -&gt; {</span>
+<span class="nc" id="L49">            String name = r.getMethodParameter().getParameterName();</span>
+<span class="nc" id="L50">            r.getResolvableErrors().forEach(e -&gt; errors.putIfAbsent(name, e.getDefaultMessage()));</span>
+<span class="nc" id="L51">        });</span>
+<span class="nc" id="L52">        return build(HttpStatus.BAD_REQUEST, &quot;Validation failed&quot;, errors);</span>
+    }
+
+    @ExceptionHandler(ConstraintViolationException.class)
+    public ResponseEntity&lt;ApiError&gt; handleConstraint(ConstraintViolationException ex) {
+<span class="nc" id="L57">        Map&lt;String, String&gt; errors = new LinkedHashMap&lt;&gt;();</span>
+<span class="nc" id="L58">        ex.getConstraintViolations()</span>
+<span class="nc" id="L59">                .forEach(v -&gt; errors.putIfAbsent(v.getPropertyPath().toString(), v.getMessage()));</span>
+<span class="nc" id="L60">        return build(HttpStatus.BAD_REQUEST, &quot;Validation failed&quot;, errors);</span>
+    }
+
+    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    public ResponseEntity&lt;ApiError&gt; handleTypeMismatch(MethodArgumentTypeMismatchException ex) {
+<span class="fc" id="L65">        String message = &quot;Invalid value '&quot; + ex.getValue() + &quot;' for parameter '&quot; + ex.getName() + &quot;'&quot;;</span>
+<span class="fc" id="L66">        Class&lt;?&gt; type = ex.getRequiredType();</span>
+<span class="pc bpc" id="L67" title="1 of 4 branches missed.">        if (type != null &amp;&amp; type.isEnum()) {</span>
+<span class="fc" id="L68">            message += &quot;. Allowed values: &quot; + Arrays.toString(type.getEnumConstants());</span>
+<span class="pc bpc" id="L69" title="1 of 4 branches missed.">        } else if (type != null &amp;&amp; type.getSimpleName().equals(&quot;LocalDate&quot;)) {</span>
+<span class="fc" id="L70">            message += &quot;. Use the format yyyy-MM-dd&quot;;</span>
+<span class="pc bpc" id="L71" title="1 of 4 branches missed.">        } else if (type != null &amp;&amp; type.getSimpleName().equals(&quot;UUID&quot;)) {</span>
+<span class="fc" id="L72">            message += &quot;. A valid UUID is required&quot;;</span>
+        }
+<span class="fc" id="L74">        return build(HttpStatus.BAD_REQUEST, message, Map.of());</span>
+    }
+
+    @ExceptionHandler(MissingServletRequestParameterException.class)
+    public ResponseEntity&lt;ApiError&gt; handleMissingParam(MissingServletRequestParameterException ex) {
+<span class="fc" id="L79">        return build(HttpStatus.BAD_REQUEST, &quot;Missing required parameter '&quot; + ex.getParameterName() + &quot;'&quot;, Map.of());</span>
+    }
+
+    @ExceptionHandler(DateTimeParseException.class)
+    public ResponseEntity&lt;ApiError&gt; handleDate(DateTimeParseException ex) {
+<span class="nc" id="L84">        return build(HttpStatus.BAD_REQUEST, &quot;Invalid date '&quot; + ex.getParsedString() + &quot;'. Use the format yyyy-MM-dd&quot;, Map.of());</span>
+    }
+
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    public ResponseEntity&lt;ApiError&gt; handleUnreadable(HttpMessageNotReadableException ex) {
+<span class="nc" id="L89">        return build(HttpStatus.BAD_REQUEST, &quot;Malformed request body or invalid field value&quot;, Map.of());</span>
+    }
+
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    public ResponseEntity&lt;ApiError&gt; handleIntegrity(DataIntegrityViolationException ex) {
+<span class="nc" id="L94">        return build(HttpStatus.CONFLICT, &quot;The request conflicts with existing data&quot;, Map.of());</span>
+    }
+
+    private ResponseEntity&lt;ApiError&gt; build(HttpStatus status, String message, Map&lt;String, String&gt; errors) {
+<span class="fc" id="L98">        return ResponseEntity.status(status).body(ApiError.of(status.value(), message, errors));</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

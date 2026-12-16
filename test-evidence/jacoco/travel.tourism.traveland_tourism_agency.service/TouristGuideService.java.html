@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>TouristGuideService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">traveland-tourism-agency</a> &gt; <a href="index.source.html" class="el_package">travel.tourism.traveland_tourism_agency.service</a> &gt; <span class="el_source">TouristGuideService.java</span></div><h1>TouristGuideService.java</h1><pre class="source lang-java linenums">package travel.tourism.traveland_tourism_agency.service;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import jakarta.transaction.Transactional;
+import travel.tourism.traveland_tourism_agency.domain.Language;
+import travel.tourism.traveland_tourism_agency.domain.TourGuide;
+import travel.tourism.traveland_tourism_agency.domain.Vehicle;
+import travel.tourism.traveland_tourism_agency.repository.LanguageRepository;
+import travel.tourism.traveland_tourism_agency.repository.TourBookingRepository;
+import travel.tourism.traveland_tourism_agency.repository.TourGuideRepository;
+import travel.tourism.traveland_tourism_agency.repository.VehicleRepository;
+
+@Service 
+<span class="fc" id="L21">public class TouristGuideService {</span>
+
+    @Autowired
+    private TourGuideRepository tourGuideRepository;
+
+    @Autowired
+    private VehicleRepository vehicleRepository;
+
+    @Autowired
+    private LanguageRepository languageRepository;
+
+    @Autowired
+    private TourBookingRepository tourBookingRepository;
+
+    // the body can carry &quot;vehicle&quot;: {&quot;fleetNumber&quot;: 1} and &quot;languages&quot;: [{&quot;id&quot;: &quot;...&quot;}]
+    public String saveTourGuide(TourGuide tourGuide) {
+<span class="fc bfc" id="L37" title="All 2 branches covered.">        if (tourGuide.getVehicle() != null) {</span>
+<span class="fc" id="L38">            Optional&lt;Vehicle&gt; vehicle = vehicleRepository.findByFleetNumber(tourGuide.getVehicle().getFleetNumber());</span>
+<span class="fc bfc" id="L39" title="All 2 branches covered.">            if (vehicle.isEmpty()) {</span>
+<span class="fc" id="L40">                return &quot;The vehicle with that fleetNumber does not exist&quot;;</span>
+            }
+<span class="pc bpc" id="L42" title="1 of 2 branches missed.">            if (tourGuideRepository.existsByVehicle(vehicle.get())) {</span>
+<span class="nc" id="L43">                return &quot;That vehicle is taken by another tour guide&quot;;</span>
+            }
+<span class="fc" id="L45">            tourGuide.setVehicle(vehicle.get());</span>
+        }
+
+<span class="fc" id="L48">        List&lt;Language&gt; languages = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L49" title="All 2 branches covered.">        for (Language l : tourGuide.getLanguages()) {</span>
+<span class="fc" id="L50">            Optional&lt;Language&gt; found = languageRepository.findById(l.getId());</span>
+<span class="fc bfc" id="L51" title="All 2 branches covered.">            if (found.isEmpty()) {</span>
+<span class="fc" id="L52">                return &quot;That language does not exist&quot;;</span>
+            }
+<span class="fc" id="L54">            languages.add(found.get());</span>
+<span class="fc" id="L55">        }</span>
+<span class="fc" id="L56">        tourGuide.setLanguages(languages);</span>
+
+<span class="fc" id="L58">        tourGuideRepository.save(tourGuide);</span>
+<span class="fc" id="L59">        return &quot;Tour guide saved successfully&quot;;</span>
+    }
+
+    public List&lt;TourGuide&gt; getAllTourGuides() {
+<span class="fc" id="L63">        return tourGuideRepository.findAll();</span>
+    }
+
+    public Optional&lt;TourGuide&gt; getTourGuideById(UUID id) {
+<span class="fc" id="L67">        return tourGuideRepository.findById(id);</span>
+    }
+
+    public List&lt;TourGuide&gt; getTourGuidesByLanguage(String name) {
+<span class="fc" id="L71">        return tourGuideRepository.findTourGuidesByLanguage(name);</span>
+    }
+
+    @Transactional
+    public String addLanguage(UUID tourGuideId, UUID languageId) {
+<span class="fc" id="L76">        Optional&lt;TourGuide&gt; tourGuide = tourGuideRepository.findById(tourGuideId);</span>
+<span class="fc bfc" id="L77" title="All 2 branches covered.">        if (tourGuide.isEmpty()) {</span>
+<span class="fc" id="L78">            return &quot;The tour guide with that id does not exist&quot;;</span>
+        }
+<span class="fc" id="L80">        Optional&lt;Language&gt; language = languageRepository.findById(languageId);</span>
+<span class="fc bfc" id="L81" title="All 2 branches covered.">        if (language.isEmpty()) {</span>
+<span class="fc" id="L82">            return &quot;That language does not exist&quot;;</span>
+        }
+<span class="fc" id="L84">        TourGuide g = tourGuide.get();</span>
+<span class="pc bpc" id="L85" title="1 of 2 branches missed.">        if (g.getLanguages().contains(language.get())) {</span>
+<span class="nc" id="L86">            return &quot;The tour guide already has that language&quot;;</span>
+        }
+        // TourGuide owns the join table, so we change its list and save it
+<span class="fc" id="L89">        g.getLanguages().add(language.get());</span>
+<span class="fc" id="L90">        tourGuideRepository.save(g);</span>
+<span class="fc" id="L91">        return &quot;Language added to the tour guide&quot;;</span>
+    }
+
+    public String changeVehicle(UUID tourGuideId, int fleetNumber) {
+<span class="fc" id="L95">        Optional&lt;TourGuide&gt; tourGuide = tourGuideRepository.findById(tourGuideId);</span>
+<span class="fc bfc" id="L96" title="All 2 branches covered.">        if (tourGuide.isEmpty()) {</span>
+<span class="fc" id="L97">            return &quot;The tour guide with that id does not exist&quot;;</span>
+        }
+<span class="fc" id="L99">        Optional&lt;Vehicle&gt; vehicle = vehicleRepository.findByFleetNumber(fleetNumber);</span>
+<span class="fc bfc" id="L100" title="All 2 branches covered.">        if (vehicle.isEmpty()) {</span>
+<span class="fc" id="L101">            return &quot;The vehicle with that fleetNumber does not exist&quot;;</span>
+        }
+<span class="pc bpc" id="L103" title="1 of 2 branches missed.">        if (tourGuideRepository.existsByVehicleAndIdNot(vehicle.get(), tourGuideId)) {</span>
+<span class="nc" id="L104">            return &quot;That vehicle is taken by another tour guide&quot;;</span>
+        }
+        // the old vehicle is no longer referenced, so it becomes free
+<span class="fc" id="L107">        TourGuide g = tourGuide.get();</span>
+<span class="fc" id="L108">        g.setVehicle(vehicle.get());</span>
+<span class="fc" id="L109">        tourGuideRepository.save(g);</span>
+<span class="fc" id="L110">        return &quot;Vehicle changed successfully&quot;;</span>
+    }
+
+    public String updateTourGuide(UUID id, TourGuide tourGuide) {
+<span class="fc" id="L114">        Optional&lt;TourGuide&gt; existing = tourGuideRepository.findById(id);</span>
+<span class="pc bpc" id="L115" title="1 of 2 branches missed.">        if (existing.isEmpty()) {</span>
+<span class="nc" id="L116">            return &quot;The tour guide with that id does not exist&quot;;</span>
+        }
+        // vehicle and languages have their own endpoints
+<span class="fc" id="L119">        TourGuide g = existing.get();</span>
+<span class="fc" id="L120">        g.setFirstName(tourGuide.getFirstName());</span>
+<span class="fc" id="L121">        g.setLastName(tourGuide.getLastName());</span>
+<span class="fc" id="L122">        g.setPhone(tourGuide.getPhone());</span>
+<span class="fc" id="L123">        tourGuideRepository.save(g);</span>
+<span class="fc" id="L124">        return &quot;Tour guide updated successfully&quot;;</span>
+    }
+
+    public String deleteTourGuide(UUID id) {
+<span class="fc" id="L128">        Optional&lt;TourGuide&gt; tourGuide = tourGuideRepository.findById(id);</span>
+<span class="pc bpc" id="L129" title="1 of 2 branches missed.">        if (tourGuide.isEmpty()) {</span>
+<span class="nc" id="L130">            return &quot;The tour guide with that id does not exist&quot;;</span>
+        }
+<span class="pc bpc" id="L132" title="1 of 2 branches missed.">        if (tourBookingRepository.existsByTourGuide(tourGuide.get())) {</span>
+<span class="nc" id="L133">            return &quot;That tour guide has tour bookings, delete them first&quot;;</span>
+        }
+<span class="fc" id="L135">        tourGuideRepository.deleteById(id);</span>
+<span class="fc" id="L136">        return &quot;Tour guide deleted successfully&quot;;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

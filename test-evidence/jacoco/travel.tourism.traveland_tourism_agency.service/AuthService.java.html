@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>AuthService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">traveland-tourism-agency</a> &gt; <a href="index.source.html" class="el_package">travel.tourism.traveland_tourism_agency.service</a> &gt; <span class="el_source">AuthService.java</span></div><h1>AuthService.java</h1><pre class="source lang-java linenums">package travel.tourism.traveland_tourism_agency.service;
+
+import java.time.Duration;
+import java.time.Instant;
+import java.util.Locale;
+import java.util.Map;
+
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpStatus;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+
+import travel.tourism.traveland_tourism_agency.domain.AppUser;
+import travel.tourism.traveland_tourism_agency.dto.AuthResponse;
+import travel.tourism.traveland_tourism_agency.dto.LoginRequest;
+import travel.tourism.traveland_tourism_agency.dto.RegisterRequest;
+import travel.tourism.traveland_tourism_agency.dto.UserResponse;
+import travel.tourism.traveland_tourism_agency.exception.ApiException;
+import travel.tourism.traveland_tourism_agency.repository.AppUserRepository;
+import travel.tourism.traveland_tourism_agency.security.JwtService;
+
+@Service
+public class AuthService {
+
+    // one generic message so the response never reveals which part was wrong (REQ-SF47)
+    public static final String INVALID_CREDENTIALS = &quot;Invalid email or password&quot;;
+
+    private final AppUserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
+    private final JwtService jwtService;
+    private final int maxFailedAttempts;
+    private final Duration lockDuration;
+    // compared against when the email is unknown, so both paths take similar time
+    private final String dummyHash;
+
+    public AuthService(AppUserRepository userRepository,
+                       PasswordEncoder passwordEncoder,
+                       JwtService jwtService,
+                       @Value(&quot;${app.security.max-failed-attempts}&quot;) int maxFailedAttempts,
+<span class="fc" id="L40">                       @Value(&quot;${app.security.lock-duration-minutes}&quot;) long lockDurationMinutes) {</span>
+<span class="fc" id="L41">        this.userRepository = userRepository;</span>
+<span class="fc" id="L42">        this.passwordEncoder = passwordEncoder;</span>
+<span class="fc" id="L43">        this.jwtService = jwtService;</span>
+<span class="fc" id="L44">        this.maxFailedAttempts = maxFailedAttempts;</span>
+<span class="fc" id="L45">        this.lockDuration = Duration.ofMinutes(lockDurationMinutes);</span>
+<span class="fc" id="L46">        this.dummyHash = passwordEncoder.encode(&quot;dummy-password-1&quot;);</span>
+<span class="fc" id="L47">    }</span>
+
+    public UserResponse register(RegisterRequest request) {
+<span class="fc bfc" id="L50" title="All 2 branches covered.">        if (!request.password().equals(request.confirmPassword())) {</span>
+<span class="fc" id="L51">            throw new ApiException(HttpStatus.BAD_REQUEST, &quot;Validation failed&quot;,</span>
+<span class="fc" id="L52">                    Map.of(&quot;confirmPassword&quot;, &quot;Passwords do not match&quot;));</span>
+        }
+<span class="fc" id="L54">        String email = normalize(request.email());</span>
+<span class="fc bfc" id="L55" title="All 2 branches covered.">        if (userRepository.existsByEmail(email)) {</span>
+<span class="fc" id="L56">            throw new ApiException(HttpStatus.CONFLICT, &quot;An account with that email already exists&quot;,</span>
+<span class="fc" id="L57">                    Map.of(&quot;email&quot;, &quot;An account with that email already exists&quot;));</span>
+        }
+<span class="fc" id="L59">        AppUser user = new AppUser();</span>
+<span class="fc" id="L60">        user.setFullName(request.fullName().trim());</span>
+<span class="fc" id="L61">        user.setEmail(email);</span>
+<span class="fc" id="L62">        user.setPasswordHash(passwordEncoder.encode(request.password()));</span>
+<span class="fc" id="L63">        return UserResponse.from(userRepository.save(user));</span>
+    }
+
+    public AuthResponse login(LoginRequest request) {
+<span class="fc" id="L67">        AppUser user = userRepository.findByEmail(normalize(request.email())).orElse(null);</span>
+<span class="fc bfc" id="L68" title="All 2 branches covered.">        if (user == null) {</span>
+<span class="fc" id="L69">            passwordEncoder.matches(request.password(), dummyHash);</span>
+<span class="fc" id="L70">            throw new ApiException(HttpStatus.UNAUTHORIZED, INVALID_CREDENTIALS);</span>
+        }
+
+<span class="fc" id="L73">        Instant now = Instant.now();</span>
+<span class="fc bfc" id="L74" title="All 4 branches covered.">        if (user.getLockedUntil() != null &amp;&amp; user.getLockedUntil().isAfter(now)) {</span>
+<span class="fc" id="L75">            throw lockedException(user.getLockedUntil(), now);</span>
+        }
+
+<span class="fc bfc" id="L78" title="All 2 branches covered.">        if (!passwordEncoder.matches(request.password(), user.getPasswordHash())) {</span>
+<span class="fc" id="L79">            int attempts = user.getFailedAttempts() + 1;</span>
+<span class="fc bfc" id="L80" title="All 2 branches covered.">            if (attempts &gt;= maxFailedAttempts) {</span>
+                // REQ-SF51: block further attempts for the configured period
+<span class="fc" id="L82">                user.setFailedAttempts(0);</span>
+<span class="fc" id="L83">                user.setLockedUntil(now.plus(lockDuration));</span>
+<span class="fc" id="L84">                userRepository.save(user);</span>
+<span class="fc" id="L85">                throw lockedException(user.getLockedUntil(), now);</span>
+            }
+<span class="fc" id="L87">            user.setFailedAttempts(attempts);</span>
+<span class="fc" id="L88">            userRepository.save(user);</span>
+<span class="fc" id="L89">            throw new ApiException(HttpStatus.UNAUTHORIZED, INVALID_CREDENTIALS);</span>
+        }
+
+<span class="fc bfc" id="L92" title="All 4 branches covered.">        if (user.getFailedAttempts() != 0 || user.getLockedUntil() != null) {</span>
+<span class="fc" id="L93">            user.setFailedAttempts(0);</span>
+<span class="fc" id="L94">            user.setLockedUntil(null);</span>
+<span class="fc" id="L95">            userRepository.save(user);</span>
+        }
+<span class="fc" id="L97">        JwtService.IssuedToken token = jwtService.issue(user);</span>
+<span class="fc" id="L98">        return new AuthResponse(token.value(), &quot;Bearer&quot;, token.expiresAt(), UserResponse.from(user));</span>
+    }
+
+    public UserResponse currentUser(String email) {
+<span class="fc" id="L102">        return userRepository.findByEmail(normalize(email))</span>
+<span class="fc" id="L103">                .map(UserResponse::from)</span>
+<span class="pc" id="L104">                .orElseThrow(() -&gt; new ApiException(HttpStatus.UNAUTHORIZED, &quot;User no longer exists&quot;));</span>
+    }
+
+    private ApiException lockedException(Instant lockedUntil, Instant now) {
+<span class="fc" id="L108">        long minutes = Math.max(1, (long) Math.ceil(Duration.between(now, lockedUntil).toSeconds() / 60.0));</span>
+<span class="fc" id="L109">        return new ApiException(HttpStatus.TOO_MANY_REQUESTS,</span>
+                &quot;Too many failed login attempts. Try again in &quot; + minutes + &quot; minute(s).&quot;);
+    }
+
+    private String normalize(String email) {
+<span class="pc bpc" id="L114" title="1 of 2 branches missed.">        return email == null ? &quot;&quot; : email.trim().toLowerCase(Locale.ROOT);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>DashboardService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">traveland-tourism-agency</a> &gt; <a href="index.source.html" class="el_package">travel.tourism.traveland_tourism_agency.service</a> &gt; <span class="el_source">DashboardService.java</span></div><h1>DashboardService.java</h1><pre class="source lang-java linenums">package travel.tourism.traveland_tourism_agency.service;
+
+import java.time.LocalDate;
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import travel.tourism.traveland_tourism_agency.domain.TourStatus;
+import travel.tourism.traveland_tourism_agency.repository.TourBookingRepository;
+import travel.tourism.traveland_tourism_agency.repository.TourExpenseRepository;
+import travel.tourism.traveland_tourism_agency.repository.TourGuideRepository;
+import travel.tourism.traveland_tourism_agency.repository.TouristRepository;
+import travel.tourism.traveland_tourism_agency.repository.VehicleRepository;
+
+@Service 
+<span class="fc" id="L18">public class DashboardService {</span>
+    @Autowired
+    private TouristRepository touristRepository;
+
+    @Autowired
+    private TourGuideRepository tourGuideRepository;
+
+    @Autowired
+    private VehicleRepository vehicleRepository;
+
+    @Autowired
+    private TourBookingRepository tourBookingRepository;
+
+    @Autowired
+    private TourExpenseRepository tourExpenseRepository;
+
+    public Map&lt;String, Long&gt; getSummary() {
+<span class="fc" id="L35">        Map&lt;String, Long&gt; summary = new LinkedHashMap&lt;&gt;();</span>
+<span class="fc" id="L36">        summary.put(&quot;tourists&quot;, touristRepository.count());</span>
+<span class="fc" id="L37">        summary.put(&quot;tourGuides&quot;, tourGuideRepository.count());</span>
+<span class="fc" id="L38">        summary.put(&quot;freeVehicles&quot;, (long) vehicleRepository.findFreeVehicles().size());</span>
+<span class="fc" id="L39">        summary.put(&quot;toursToday&quot;, tourBookingRepository.countByTourDate(LocalDate.now()));</span>
+<span class="fc" id="L40">        summary.put(&quot;booked&quot;, tourBookingRepository.countByStatus(TourStatus.BOOKED));</span>
+<span class="fc" id="L41">        summary.put(&quot;totalBookings&quot;, tourBookingRepository.count());</span>
+<span class="fc" id="L42">        summary.put(&quot;paid&quot;, tourBookingRepository.countByStatus(TourStatus.PAID));</span>
+<span class="fc" id="L43">        summary.put(&quot;conducted&quot;, tourBookingRepository.countByStatus(TourStatus.CONDUCTED));</span>
+<span class="fc" id="L44">        summary.put(&quot;cancelled&quot;, tourBookingRepository.countByStatus(TourStatus.CANCELLED));</span>
+<span class="fc" id="L45">        summary.put(&quot;tourExpenses&quot;, tourExpenseRepository.count());</span>
+<span class="fc" id="L46">        summary.put(&quot;totalExpensesRwf&quot;, tourExpenseRepository.sumAmountRwf());</span>
+<span class="fc" id="L47">        return summary;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

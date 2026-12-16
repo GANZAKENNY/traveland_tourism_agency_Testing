@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>TourBookingController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">traveland-tourism-agency</a> &gt; <a href="index.source.html" class="el_package">travel.tourism.traveland_tourism_agency.controller</a> &gt; <span class="el_source">TourBookingController.java</span></div><h1>TourBookingController.java</h1><pre class="source lang-java linenums">package travel.tourism.traveland_tourism_agency.controller;
+
+import java.time.LocalDate;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.Optional;
+import java.util.UUID;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.format.annotation.DateTimeFormat;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+import jakarta.validation.Valid;
+
+import travel.tourism.traveland_tourism_agency.domain.TourBooking;
+import travel.tourism.traveland_tourism_agency.domain.TourStatus;
+import travel.tourism.traveland_tourism_agency.exception.ApiException;
+import travel.tourism.traveland_tourism_agency.service.TourBookingService;
+
+@RestController
+@RequestMapping(&quot;/api/tour-bookings&quot;)
+<span class="fc" id="L38">public class TourBookingController {</span>
+
+    @Autowired
+    private TourBookingService tourBookingService;
+
+    @PostMapping(&quot;/save&quot;)
+    public ResponseEntity&lt;String&gt; saveTourBooking(@Valid @RequestBody TourBooking tourBooking) {
+<span class="fc" id="L45">        String result = tourBookingService.saveTourBooking(tourBooking);</span>
+<span class="fc bfc" id="L46" title="All 2 branches covered.">        if (result.equals(&quot;Tour booking saved successfully&quot;)) {</span>
+<span class="fc" id="L47">            return new ResponseEntity&lt;&gt;(result, HttpStatus.CREATED);</span>
+<span class="fc bfc" id="L48" title="All 2 branches covered.">        } else if (result.equals(&quot;Tour guide is already booked on that date&quot;)) {</span>
+<span class="fc" id="L49">            return new ResponseEntity&lt;&gt;(result, HttpStatus.CONFLICT);</span>
+<span class="pc bpc" id="L50" title="1 of 2 branches missed.">        } else if (result.equals(&quot;Tour booking date cannot be in the past&quot;)) {</span>
+<span class="nc" id="L51">            return new ResponseEntity&lt;&gt;(result, HttpStatus.BAD_REQUEST);</span>
+        }
+<span class="fc" id="L53">        return new ResponseEntity&lt;&gt;(result, HttpStatus.NOT_FOUND);</span>
+    }
+
+    @GetMapping(&quot;/all&quot;)
+    public ResponseEntity&lt;List&lt;TourBooking&gt;&gt; getAllTourBookings() {
+<span class="fc" id="L58">        return new ResponseEntity&lt;&gt;(tourBookingService.getAllTourBookings(), HttpStatus.OK);</span>
+    }
+
+    @GetMapping(&quot;/by-status&quot;)
+    public ResponseEntity&lt;List&lt;TourBooking&gt;&gt; getTourBookingsByStatus(@RequestParam TourStatus status) {
+<span class="fc" id="L63">        return new ResponseEntity&lt;&gt;(tourBookingService.getTourBookingsByStatus(status), HttpStatus.OK);</span>
+    }
+
+    @GetMapping(&quot;/between&quot;)
+    public ResponseEntity&lt;List&lt;TourBooking&gt;&gt; getTourBookingsBetween(
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate start,
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate end) {
+<span class="fc bfc" id="L70" title="All 2 branches covered.">        if (start.isAfter(end)) {</span>
+<span class="fc" id="L71">            throw new ApiException(HttpStatus.BAD_REQUEST, &quot;The start date must be on or before the end date&quot;);</span>
+        }
+<span class="fc" id="L73">        return new ResponseEntity&lt;&gt;(tourBookingService.getTourBookingsBetween(start, end), HttpStatus.OK);</span>
+    }
+
+    @GetMapping(&quot;/stats/by-status&quot;)
+    public ResponseEntity&lt;Map&lt;TourStatus, Long&gt;&gt; countByStatus() {
+<span class="fc" id="L78">        return new ResponseEntity&lt;&gt;(tourBookingService.countByStatus(), HttpStatus.OK);</span>
+    }
+
+    @PatchMapping(&quot;/cancel-day&quot;)
+    public ResponseEntity&lt;String&gt; cancelTourGuideDay(@RequestParam UUID tourGuideId,
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
+<span class="fc" id="L84">        String result = tourBookingService.cancelTourGuideDay(tourGuideId, date);</span>
+<span class="fc bfc" id="L85" title="All 2 branches covered.">        if (result.equals(&quot;The tour guide with that id does not exist&quot;)) {</span>
+<span class="fc" id="L86">            return new ResponseEntity&lt;&gt;(result, HttpStatus.NOT_FOUND);</span>
+        }
+<span class="fc" id="L88">        return new ResponseEntity&lt;&gt;(result, HttpStatus.OK);</span>
+    }
+
+<span class="fc" id="L91">    private static final Set&lt;String&gt; SORTABLE_FIELDS = Set.of(&quot;tourDate&quot;, &quot;destination&quot;, &quot;travellers&quot;, &quot;status&quot;);</span>
+
+    @GetMapping(&quot;/page&quot;)
+    public ResponseEntity&lt;Page&lt;TourBooking&gt;&gt; getTourBookingsPage(@RequestParam(defaultValue = &quot;0&quot;) int page,
+                                                                 @RequestParam(defaultValue = &quot;5&quot;) int size,
+                                                                 @RequestParam(defaultValue = &quot;tourDate,asc&quot;) String sort) {
+<span class="fc bfc" id="L97" title="All 2 branches covered.">        if (page &lt; 0) {</span>
+<span class="fc" id="L98">            throw new ApiException(HttpStatus.BAD_REQUEST, &quot;Page must be 0 or greater&quot;);</span>
+        }
+<span class="pc bpc" id="L100" title="1 of 4 branches missed.">        if (size &lt; 1 || size &gt; 100) {</span>
+<span class="fc" id="L101">            throw new ApiException(HttpStatus.BAD_REQUEST, &quot;Size must be between 1 and 100&quot;);</span>
+        }
+<span class="fc" id="L103">        String[] parts = sort.split(&quot;,&quot;);</span>
+<span class="fc" id="L104">        String field = parts[0].trim();</span>
+<span class="fc bfc" id="L105" title="All 2 branches covered.">        if (!SORTABLE_FIELDS.contains(field)) {</span>
+<span class="fc" id="L106">            throw new ApiException(HttpStatus.BAD_REQUEST,</span>
+                    &quot;Invalid sort field '&quot; + field + &quot;'. Allowed: &quot; + SORTABLE_FIELDS);
+        }
+<span class="fc" id="L109">        Sort.Direction direction = Sort.Direction.ASC;</span>
+<span class="pc bpc" id="L110" title="1 of 2 branches missed.">        if (parts.length &gt; 1) {</span>
+<span class="fc" id="L111">            String dir = parts[1].trim();</span>
+<span class="fc bfc" id="L112" title="All 2 branches covered.">            if (dir.equalsIgnoreCase(&quot;desc&quot;)) {</span>
+<span class="fc" id="L113">                direction = Sort.Direction.DESC;</span>
+<span class="pc bpc" id="L114" title="1 of 2 branches missed.">            } else if (!dir.equalsIgnoreCase(&quot;asc&quot;)) {</span>
+<span class="nc" id="L115">                throw new ApiException(HttpStatus.BAD_REQUEST, &quot;Sort direction must be 'asc' or 'desc'&quot;);</span>
+            }
+        }
+<span class="fc" id="L118">        Pageable pageable = PageRequest.of(page, size, Sort.by(direction, field));</span>
+<span class="fc" id="L119">        return new ResponseEntity&lt;&gt;(tourBookingService.getTourBookingsPage(pageable), HttpStatus.OK);</span>
+    }
+
+    @GetMapping(&quot;/{id}&quot;)
+    public ResponseEntity&lt;?&gt; getTourBookingById(@PathVariable UUID id) {
+<span class="fc" id="L124">        Optional&lt;TourBooking&gt; tourBooking = tourBookingService.getTourBookingById(id);</span>
+<span class="fc bfc" id="L125" title="All 2 branches covered.">        if (tourBooking.isPresent()) {</span>
+<span class="fc" id="L126">            return new ResponseEntity&lt;&gt;(tourBooking.get(), HttpStatus.OK);</span>
+        }
+<span class="fc" id="L128">        return new ResponseEntity&lt;&gt;(&quot;The tour booking with that id does not exist&quot;, HttpStatus.NOT_FOUND);</span>
+    }
+
+    @PutMapping(&quot;/update/{id}&quot;)
+    public ResponseEntity&lt;String&gt; updateTourBooking(@PathVariable UUID id, @Valid @RequestBody TourBooking tourBooking) {
+<span class="fc" id="L133">        String result = tourBookingService.updateTourBooking(id, tourBooking);</span>
+<span class="pc bpc" id="L134" title="1 of 2 branches missed.">        if (result.equals(&quot;Tour booking updated successfully&quot;)) {</span>
+<span class="fc" id="L135">            return new ResponseEntity&lt;&gt;(result, HttpStatus.OK);</span>
+<span class="nc bnc" id="L136" title="All 2 branches missed.">        } else if (result.equals(&quot;Tour guide is already booked on that date&quot;)) {</span>
+<span class="nc" id="L137">            return new ResponseEntity&lt;&gt;(result, HttpStatus.CONFLICT);</span>
+<span class="nc bnc" id="L138" title="All 2 branches missed.">        } else if (result.equals(&quot;Tour booking date cannot be in the past&quot;)) {</span>
+<span class="nc" id="L139">            return new ResponseEntity&lt;&gt;(result, HttpStatus.BAD_REQUEST);</span>
+        }
+<span class="nc" id="L141">        return new ResponseEntity&lt;&gt;(result, HttpStatus.NOT_FOUND);</span>
+    }
+
+    @PatchMapping(&quot;/{id}/status&quot;)
+    public ResponseEntity&lt;String&gt; changeStatus(@PathVariable UUID id, @RequestParam TourStatus status) {
+<span class="fc" id="L146">        String result = tourBookingService.changeStatus(id, status);</span>
+<span class="fc bfc" id="L147" title="All 2 branches covered.">        if (result.equals(&quot;Tour booking status updated successfully&quot;)) {</span>
+<span class="fc" id="L148">            return new ResponseEntity&lt;&gt;(result, HttpStatus.OK);</span>
+<span class="fc bfc" id="L149" title="All 2 branches covered.">        } else if (result.startsWith(&quot;Cannot change status&quot;)) {</span>
+<span class="fc" id="L150">            return new ResponseEntity&lt;&gt;(result, HttpStatus.BAD_REQUEST);</span>
+        }
+<span class="fc" id="L152">        return new ResponseEntity&lt;&gt;(result, HttpStatus.NOT_FOUND);</span>
+    }
+
+    @DeleteMapping(&quot;/delete/{id}&quot;)
+    public ResponseEntity&lt;String&gt; deleteTourBooking(@PathVariable UUID id) {
+<span class="fc" id="L157">        String result = tourBookingService.deleteTourBooking(id);</span>
+<span class="pc bpc" id="L158" title="1 of 2 branches missed.">        if (result.equals(&quot;Tour booking deleted successfully&quot;)) {</span>
+<span class="fc" id="L159">            return new ResponseEntity&lt;&gt;(result, HttpStatus.OK);</span>
+<span class="nc bnc" id="L160" title="All 2 branches missed.">        } else if (result.equals(&quot;That tour booking has tour expenses, delete them first&quot;)) {</span>
+<span class="nc" id="L161">            return new ResponseEntity&lt;&gt;(result, HttpStatus.CONFLICT);</span>
+        }
+<span class="nc" id="L163">        return new ResponseEntity&lt;&gt;(result, HttpStatus.NOT_FOUND);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

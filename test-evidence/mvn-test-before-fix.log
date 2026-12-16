@@ -1,0 +1,881 @@
+17:33:22.112 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [travel.tourism.traveland_tourism_agency.AuthIntegrationTests]: AuthIntegrationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+17:33:22.365 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration travel.tourism.traveland_tourism_agency.TravelandTourismAgencyApplication for test class travel.tourism.traveland_tourism_agency.AuthIntegrationTests
+17:33:22.584 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [travel.tourism.traveland_tourism_agency.AuthIntegrationTests]: AuthIntegrationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+17:33:22.589 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration travel.tourism.traveland_tourism_agency.TravelandTourismAgencyApplication for test class travel.tourism.traveland_tourism_agency.AuthIntegrationTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.2)
+
+2026-12-16T17:33:23.267+02:00  INFO 9188 --- [           main] t.t.t.AuthIntegrationTests               : Starting AuthIntegrationTests using Java 21.0.10 with PID 9188 (started by macbookpro15inch in /Users/macbookpro15inch/Desktop/stt/traveland-tourism-agency /backend)
+2026-12-16T17:33:23.269+02:00  INFO 9188 --- [           main] t.t.t.AuthIntegrationTests               : No active profile set, falling back to 1 default profile: "default"
+2026-12-16T17:33:24.444+02:00  INFO 9188 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-16T17:33:24.564+02:00  INFO 9188 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 102 ms. Found 7 JPA repository interfaces.
+2026-12-16T17:33:25.491+02:00  INFO 9188 --- [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-16T17:33:25.651+02:00  INFO 9188 --- [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.13.Final
+2026-12-16T17:33:26.646+02:00  INFO 9188 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-16T17:33:26.729+02:00  INFO 9188 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-16T17:33:27.438+02:00  INFO 9188 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:testdb user=SA
+2026-12-16T17:33:27.447+02:00  INFO 9188 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-16T17:33:27.704+02:00  INFO 9188 --- [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:testdb]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.4.240
+	Default catalog/schema: TESTDB/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-16T17:33:32.483+02:00  INFO 9188 --- [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-16T17:33:32.776+02:00  INFO 9188 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-16T17:33:33.169+02:00  INFO 9188 --- [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-16T17:33:36.594+02:00  WARN 9188 --- [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-16T17:33:38.457+02:00  INFO 9188 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-16T17:33:38.457+02:00  INFO 9188 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-16T17:33:38.463+02:00  INFO 9188 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 5 ms
+2026-12-16T17:33:38.633+02:00  INFO 9188 --- [           main] t.t.t.AuthIntegrationTests               : Started AuthIntegrationTests in 15.897 seconds (process running for 18.705)
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (/Users/macbookpro15inch/.m2/repository/net/bytebuddy/byte-buddy-agent/1.18.15/byte-buddy-agent-1.18.15.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+[ERROR] Tests run: 8, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 1.489 s <<< FAILURE! -- in travel.tourism.traveland_tourism_agency.unit.TourBookingServiceTest
+[ERROR] travel.tourism.traveland_tourism_agency.unit.TourBookingServiceTest.ut09_changeToEachStatus(TourStatus)[1] -- Time elapsed: 0.049 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+
+expected: "Tour booking status updated successfully"
+ but was: "Cannot change status from BOOKED to BOOKED"
+	at travel.tourism.traveland_tourism_agency.unit.TourBookingServiceTest.ut09_changeToEachStatus(TourBookingServiceTest.java:60)
+
+[ERROR] travel.tourism.traveland_tourism_agency.unit.TourBookingServiceTest.ut09_changeToEachStatus(TourStatus)[3] -- Time elapsed: 0.008 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+
+expected: "Tour booking status updated successfully"
+ but was: "Cannot change status from BOOKED to CONDUCTED"
+	at travel.tourism.traveland_tourism_agency.unit.TourBookingServiceTest.ut09_changeToEachStatus(TourBookingServiceTest.java:60)
+
+2026-12-16T17:33:43.904+02:00  INFO 9188 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [travel.tourism.traveland_tourism_agency.TravelandTourismAgencyApplicationTests]: TravelandTourismAgencyApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-16T17:33:43.909+02:00  INFO 9188 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration travel.tourism.traveland_tourism_agency.TravelandTourismAgencyApplication for test class travel.tourism.traveland_tourism_agency.TravelandTourismAgencyApplicationTests
+2026-12-16T17:33:43.911+02:00  INFO 9188 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [travel.tourism.traveland_tourism_agency.TravelandTourismAgencyApplicationTests]: TravelandTourismAgencyApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-16T17:33:43.914+02:00  INFO 9188 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration travel.tourism.traveland_tourism_agency.TravelandTourismAgencyApplication for test class travel.tourism.traveland_tourism_agency.TravelandTourismAgencyApplicationTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.2)
+
+2026-12-16T17:33:44.009+02:00  INFO 9188 --- [           main] t.TravelandTourismAgencyApplicationTests : Starting TravelandTourismAgencyApplicationTests using Java 21.0.10 with PID 9188 (started by macbookpro15inch in /Users/macbookpro15inch/Desktop/stt/traveland-tourism-agency /backend)
+2026-12-16T17:33:44.009+02:00  INFO 9188 --- [           main] t.TravelandTourismAgencyApplicationTests : No active profile set, falling back to 1 default profile: "default"
+2026-12-16T17:33:44.501+02:00  INFO 9188 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-16T17:33:44.554+02:00  INFO 9188 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 47 ms. Found 7 JPA repository interfaces.
+2026-12-16T17:33:44.872+02:00  INFO 9188 --- [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-16T17:33:44.966+02:00  INFO 9188 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-16T17:33:44.968+02:00  INFO 9188 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
+2026-12-16T17:33:44.971+02:00  INFO 9188 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection conn10: url=jdbc:h2:mem:testdb user=SA
+2026-12-16T17:33:44.973+02:00  INFO 9188 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
+2026-12-16T17:33:44.977+02:00  INFO 9188 --- [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:testdb]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.4.240
+	Default catalog/schema: TESTDB/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-16T17:33:45.291+02:00  INFO 9188 --- [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-16T17:33:45.332+02:00  INFO 9188 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-16T17:33:45.687+02:00  WARN 9188 --- [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-16T17:33:46.995+02:00  INFO 9188 --- [           main] t.TravelandTourismAgencyApplicationTests : Started TravelandTourismAgencyApplicationTests in 3.07 seconds (process running for 27.067)
+2026-12-16T17:33:47.050+02:00  INFO 9188 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [travel.tourism.traveland_tourism_agency.integration.SecurityFilterIntegrationTest]: SecurityFilterIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-16T17:33:47.089+02:00  INFO 9188 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration travel.tourism.traveland_tourism_agency.TravelandTourismAgencyApplication for test class travel.tourism.traveland_tourism_agency.integration.SecurityFilterIntegrationTest
+2026-12-16T17:33:47.091+02:00  INFO 9188 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [travel.tourism.traveland_tourism_agency.integration.SecurityFilterIntegrationTest]: SecurityFilterIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-16T17:33:47.092+02:00  INFO 9188 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [travel.tourism.traveland_tourism_agency.support.ApiTestSupport]: ApiTestSupport does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-16T17:33:47.096+02:00  INFO 9188 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration travel.tourism.traveland_tourism_agency.TravelandTourismAgencyApplication for test class travel.tourism.traveland_tourism_agency.integration.SecurityFilterIntegrationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.2)
+
+2026-12-16T17:33:47.229+02:00  INFO 9188 --- [           main] t.t.t.i.SecurityFilterIntegrationTest    : Starting SecurityFilterIntegrationTest using Java 21.0.10 with PID 9188 (started by macbookpro15inch in /Users/macbookpro15inch/Desktop/stt/traveland-tourism-agency /backend)
+2026-12-16T17:33:47.230+02:00  INFO 9188 --- [           main] t.t.t.i.SecurityFilterIntegrationTest    : No active profile set, falling back to 1 default profile: "default"
+2026-12-16T17:33:47.472+02:00  INFO 9188 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-16T17:33:47.511+02:00  INFO 9188 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 20 ms. Found 7 JPA repository interfaces.
+2026-12-16T17:33:47.908+02:00  INFO 9188 --- [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-16T17:33:47.958+02:00  INFO 9188 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-16T17:33:47.960+02:00  INFO 9188 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Starting...
+2026-12-16T17:33:47.962+02:00  INFO 9188 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-3 - Added connection conn20: url=jdbc:h2:mem:testdb user=SA
+2026-12-16T17:33:47.963+02:00  INFO 9188 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Start completed.
+2026-12-16T17:33:47.964+02:00  INFO 9188 --- [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:testdb]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.4.240
+	Default catalog/schema: TESTDB/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-16T17:33:48.417+02:00  INFO 9188 --- [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-16T17:33:48.480+02:00  INFO 9188 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-16T17:33:48.974+02:00  WARN 9188 --- [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-16T17:33:49.318+02:00  INFO 9188 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-16T17:33:49.318+02:00  INFO 9188 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-16T17:33:49.322+02:00  INFO 9188 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 3 ms
+2026-12-16T17:33:49.378+02:00  INFO 9188 --- [           main] t.t.t.i.SecurityFilterIntegrationTest    : Started SecurityFilterIntegrationTest in 2.275 seconds (process running for 29.451)
+2026-12-16T17:33:49.902+02:00  INFO 9188 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [travel.tourism.traveland_tourism_agency.integration.ServiceApiIntegrationTest]: ServiceApiIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-16T17:33:49.907+02:00  INFO 9188 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration travel.tourism.traveland_tourism_agency.TravelandTourismAgencyApplication for test class travel.tourism.traveland_tourism_agency.integration.ServiceApiIntegrationTest
+2026-12-16T17:33:49.908+02:00  INFO 9188 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [travel.tourism.traveland_tourism_agency.integration.ServiceApiIntegrationTest]: ServiceApiIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-16T17:33:49.909+02:00  INFO 9188 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [travel.tourism.traveland_tourism_agency.support.ApiTestSupport]: ApiTestSupport does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-16T17:33:49.912+02:00  INFO 9188 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration travel.tourism.traveland_tourism_agency.TravelandTourismAgencyApplication for test class travel.tourism.traveland_tourism_agency.integration.ServiceApiIntegrationTest
+2026-12-16T17:33:52.255+02:00  INFO 9188 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [travel.tourism.traveland_tourism_agency.integration.RepositoryIntegrationTest]: RepositoryIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-16T17:33:52.285+02:00  INFO 9188 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration travel.tourism.traveland_tourism_agency.TravelandTourismAgencyApplication for test class travel.tourism.traveland_tourism_agency.integration.RepositoryIntegrationTest
+2026-12-16T17:33:52.286+02:00  INFO 9188 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [travel.tourism.traveland_tourism_agency.integration.RepositoryIntegrationTest]: RepositoryIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-16T17:33:52.302+02:00  INFO 9188 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration travel.tourism.traveland_tourism_agency.TravelandTourismAgencyApplication for test class travel.tourism.traveland_tourism_agency.integration.RepositoryIntegrationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.2)
+
+2026-12-16T17:33:52.336+02:00  INFO 9188 --- [           main] t.t.t.i.RepositoryIntegrationTest        : Starting RepositoryIntegrationTest using Java 21.0.10 with PID 9188 (started by macbookpro15inch in /Users/macbookpro15inch/Desktop/stt/traveland-tourism-agency /backend)
+2026-12-16T17:33:52.337+02:00  INFO 9188 --- [           main] t.t.t.i.RepositoryIntegrationTest        : No active profile set, falling back to 1 default profile: "default"
+2026-12-16T17:33:52.441+02:00  INFO 9188 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-16T17:33:52.470+02:00  INFO 9188 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 26 ms. Found 7 JPA repository interfaces.
+2026-12-16T17:33:52.514+02:00  INFO 9188 --- [           main] beddedDataSourceBeanFactoryPostProcessor : Replacing 'dataSource' DataSource bean with embedded version
+2026-12-16T17:33:52.567+02:00  INFO 9188 --- [           main] o.s.j.d.e.EmbeddedDatabaseFactory        : Starting embedded database: url='jdbc:h2:mem:5fabde87-1de4-48f7-bd39-b1065b31e4ff;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=false', username='sa'
+2026-12-16T17:33:52.603+02:00  INFO 9188 --- [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-16T17:33:52.631+02:00  INFO 9188 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-16T17:33:52.634+02:00  INFO 9188 --- [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:5fabde87-1de4-48f7-bd39-b1065b31e4ff]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.4.240
+	Default catalog/schema: 5FABDE87-1DE4-48F7-BD39-B1065B31E4FF/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-16T17:33:52.744+02:00  INFO 9188 --- [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+Hibernate: drop table if exists app_users cascade 
+Hibernate: drop table if exists language cascade 
+Hibernate: drop table if exists tour_bookings cascade 
+Hibernate: drop table if exists tour_expenses cascade 
+Hibernate: drop table if exists tour_guide cascade 
+Hibernate: drop table if exists tour_guide_language cascade 
+Hibernate: drop table if exists tourist cascade 
+Hibernate: drop table if exists vehicle cascade 
+Hibernate: create table app_users (failed_attempts integer not null, created_at timestamp(6) with time zone not null, locked_until timestamp(6) with time zone, id uuid not null, email varchar(255) not null unique, full_name varchar(255) not null, password_hash varchar(255) not null, primary key (id))
+Hibernate: create table language (id uuid not null, name varchar(50) not null, primary key (id))
+Hibernate: create table tour_bookings (tour_date date not null, travellers integer not null check ((travellers<=100) and (travellers>=1)), id uuid not null, tour_guide_id uuid not null, tourist_id uuid not null, destination varchar(100) not null, status enum ('BOOKED','CANCELLED','CONDUCTED','PAID'), primary key (id))
+Hibernate: create table tour_expenses (amount_rwf integer check ((amount_rwf>=1)), spent_date date, id uuid not null, tour_booking_id uuid, item varchar(100) not null, notes varchar(500), primary key (id))
+Hibernate: create table tour_guide (id uuid not null, vehicle_id uuid, first_name varchar(50) not null, last_name varchar(50) not null, phone varchar(255) not null, primary key (id))
+Hibernate: create table tour_guide_language (language_id uuid not null, tour_guide_id uuid not null)
+Hibernate: create table tourist (id uuid not null, first_name varchar(50) not null, last_name varchar(50) not null, nationality varchar(50) not null, passport_number varchar(255) not null unique, primary key (id))
+Hibernate: create table vehicle (fleet_number integer unique check ((fleet_number>=1)), id uuid not null, name varchar(100) not null, primary key (id))
+Hibernate: alter table if exists tour_bookings add constraint FKo6v8f5rn691cew8bm67mipkc0 foreign key (tour_guide_id) references tour_guide
+Hibernate: alter table if exists tour_bookings add constraint FK4plgq46npwp2rwktt9od4xx60 foreign key (tourist_id) references tourist
+Hibernate: alter table if exists tour_expenses add constraint FKp92w4tw0om4rn56u2qqq7cn3g foreign key (tour_booking_id) references tour_bookings
+Hibernate: alter table if exists tour_guide add constraint FKc3amkivrcbaa7xtq3sxrjjw1n foreign key (vehicle_id) references vehicle
+Hibernate: alter table if exists tour_guide_language add constraint FKtha8lwktq9mgcp4dh2gwnaurv foreign key (language_id) references language
+Hibernate: alter table if exists tour_guide_language add constraint FKjxgtdk5r8qjpcgxl1mc80cnfp foreign key (tour_guide_id) references tour_guide
+2026-12-16T17:33:52.762+02:00  INFO 9188 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-16T17:33:52.924+02:00  INFO 9188 --- [           main] t.t.t.i.RepositoryIntegrationTest        : Started RepositoryIntegrationTest in 0.618 seconds (process running for 32.996)
+Hibernate: insert into tourist (first_name,last_name,nationality,passport_number,id) values (?,?,?,?,?)
+Hibernate: insert into tourist (first_name,last_name,nationality,passport_number,id) values (?,?,?,?,?)
+Hibernate: insert into tourist (first_name,last_name,nationality,passport_number,id) values (?,?,?,?,?)
+Hibernate: insert into tour_guide (first_name,last_name,phone,vehicle_id,id) values (?,?,?,?,?)
+Hibernate: insert into tour_guide (first_name,last_name,phone,vehicle_id,id) values (?,?,?,?,?)
+Hibernate: insert into tour_bookings (destination,status,tour_date,tour_guide_id,tourist_id,travellers,id) values (?,?,?,?,?,?,?)
+Hibernate: insert into tour_bookings (destination,status,tour_date,tour_guide_id,tourist_id,travellers,id) values (?,?,?,?,?,?,?)
+Hibernate: insert into tour_bookings (destination,status,tour_date,tour_guide_id,tourist_id,travellers,id) values (?,?,?,?,?,?,?)
+Hibernate: insert into tour_bookings (destination,status,tour_date,tour_guide_id,tourist_id,travellers,id) values (?,?,?,?,?,?,?)
+Hibernate: insert into tour_expenses (amount_rwf,item,notes,spent_date,tour_booking_id,id) values (?,?,?,?,?,?)
+Hibernate: insert into tour_expenses (amount_rwf,item,notes,spent_date,tour_booking_id,id) values (?,?,?,?,?,?)
+Hibernate: select tb1_0.id,tb1_0.destination,tb1_0.status,tb1_0.tour_date,tb1_0.tour_guide_id,tb1_0.tourist_id,tb1_0.travellers from tour_bookings tb1_0 where tb1_0.tour_date between ? and ? order by tb1_0.tour_date
+Hibernate: select tg1_0.id,tg1_0.first_name,tg1_0.last_name,tg1_0.phone,v1_0.id,v1_0.fleet_number,v1_0.name,l1_0.tour_guide_id,l1_1.id,l1_1.name from tour_guide tg1_0 left join vehicle v1_0 on v1_0.id=tg1_0.vehicle_id left join tour_guide_language l1_0 on tg1_0.id=l1_0.tour_guide_id left join language l1_1 on l1_1.id=l1_0.language_id where tg1_0.id=?
+Hibernate: select t1_0.id,t1_0.first_name,t1_0.last_name,t1_0.nationality,t1_0.passport_number from tourist t1_0 where t1_0.id=?
+Hibernate: select t1_0.id,t1_0.first_name,t1_0.last_name,t1_0.nationality,t1_0.passport_number from tourist t1_0 where t1_0.id=?
+Hibernate: insert into tourist (first_name,last_name,nationality,passport_number,id) values (?,?,?,?,?)
+Hibernate: insert into tourist (first_name,last_name,nationality,passport_number,id) values (?,?,?,?,?)
+Hibernate: insert into tourist (first_name,last_name,nationality,passport_number,id) values (?,?,?,?,?)
+Hibernate: insert into tour_guide (first_name,last_name,phone,vehicle_id,id) values (?,?,?,?,?)
+Hibernate: insert into tour_guide (first_name,last_name,phone,vehicle_id,id) values (?,?,?,?,?)
+Hibernate: insert into tour_bookings (destination,status,tour_date,tour_guide_id,tourist_id,travellers,id) values (?,?,?,?,?,?,?)
+Hibernate: insert into tour_bookings (destination,status,tour_date,tour_guide_id,tourist_id,travellers,id) values (?,?,?,?,?,?,?)
+Hibernate: insert into tour_bookings (destination,status,tour_date,tour_guide_id,tourist_id,travellers,id) values (?,?,?,?,?,?,?)
+Hibernate: insert into tour_bookings (destination,status,tour_date,tour_guide_id,tourist_id,travellers,id) values (?,?,?,?,?,?,?)
+Hibernate: insert into tour_expenses (amount_rwf,item,notes,spent_date,tour_booking_id,id) values (?,?,?,?,?,?)
+Hibernate: insert into tour_expenses (amount_rwf,item,notes,spent_date,tour_booking_id,id) values (?,?,?,?,?,?)
+Hibernate: select te1_0.id,te1_0.amount_rwf,te1_0.item,te1_0.notes,te1_0.spent_date,te1_0.tour_booking_id from tour_expenses te1_0 join tour_bookings tb1_0 on tb1_0.id=te1_0.tour_booking_id join tourist t1_0 on t1_0.id=tb1_0.tourist_id where t1_0.passport_number=? order by te1_0.spent_date desc
+Hibernate: select tb1_0.id,tb1_0.destination,tb1_0.status,tb1_0.tour_date,tb1_0.tour_guide_id,tg1_0.id,tg1_0.first_name,tg1_0.last_name,tg1_0.phone,v1_0.id,v1_0.fleet_number,v1_0.name,l1_0.tour_guide_id,l1_1.id,l1_1.name,tb1_0.tourist_id,t1_0.id,t1_0.first_name,t1_0.last_name,t1_0.nationality,t1_0.passport_number,tb1_0.travellers from tour_bookings tb1_0 join tour_guide tg1_0 on tg1_0.id=tb1_0.tour_guide_id left join vehicle v1_0 on v1_0.id=tg1_0.vehicle_id left join tour_guide_language l1_0 on tg1_0.id=l1_0.tour_guide_id left join language l1_1 on l1_1.id=l1_0.language_id join tourist t1_0 on t1_0.id=tb1_0.tourist_id where tb1_0.id=?
+Hibernate: select te1_0.id,te1_0.amount_rwf,te1_0.item,te1_0.notes,te1_0.spent_date,te1_0.tour_booking_id from tour_expenses te1_0 join tour_bookings tb1_0 on tb1_0.id=te1_0.tour_booking_id join tourist t1_0 on t1_0.id=tb1_0.tourist_id where t1_0.passport_number=? order by te1_0.spent_date desc
+Hibernate: select te1_0.id,te1_0.amount_rwf,te1_0.item,te1_0.notes,te1_0.spent_date,te1_0.tour_booking_id from tour_expenses te1_0 join tour_bookings tb1_0 on tb1_0.id=te1_0.tour_booking_id join tourist t1_0 on t1_0.id=tb1_0.tourist_id where t1_0.passport_number=? order by te1_0.spent_date desc
+Hibernate: insert into tourist (first_name,last_name,nationality,passport_number,id) values (?,?,?,?,?)
+Hibernate: insert into tourist (first_name,last_name,nationality,passport_number,id) values (?,?,?,?,?)
+Hibernate: insert into tourist (first_name,last_name,nationality,passport_number,id) values (?,?,?,?,?)
+Hibernate: insert into tour_guide (first_name,last_name,phone,vehicle_id,id) values (?,?,?,?,?)
+Hibernate: insert into tour_guide (first_name,last_name,phone,vehicle_id,id) values (?,?,?,?,?)
+Hibernate: insert into tour_bookings (destination,status,tour_date,tour_guide_id,tourist_id,travellers,id) values (?,?,?,?,?,?,?)
+Hibernate: insert into tour_bookings (destination,status,tour_date,tour_guide_id,tourist_id,travellers,id) values (?,?,?,?,?,?,?)
+Hibernate: insert into tour_bookings (destination,status,tour_date,tour_guide_id,tourist_id,travellers,id) values (?,?,?,?,?,?,?)
+Hibernate: insert into tour_bookings (destination,status,tour_date,tour_guide_id,tourist_id,travellers,id) values (?,?,?,?,?,?,?)
+Hibernate: insert into tour_expenses (amount_rwf,item,notes,spent_date,tour_booking_id,id) values (?,?,?,?,?,?)
+Hibernate: insert into tour_expenses (amount_rwf,item,notes,spent_date,tour_booking_id,id) values (?,?,?,?,?,?)
+Hibernate: insert into tourist (first_name,last_name,nationality,passport_number,id) values (?,?,?,?,?)
+Hibernate: insert into tourist (first_name,last_name,nationality,passport_number,id) values (?,?,?,?,?)
+2026-12-16T17:33:53.050+02:00  WARN 9188 --- [           main] org.hibernate.orm.jdbc.error             : HHH000247: ErrorCode: 23505, SQLState: 23505
+2026-12-16T17:33:53.051+02:00  WARN 9188 --- [           main] org.hibernate.orm.jdbc.error             : Unique index or primary key violation: "PUBLIC.CONSTRAINT_E INDEX PUBLIC.CONSTRAINT_INDEX_E ON PUBLIC.TOURIST(PASSPORT_NUMBER NULLS FIRST) VALUES ( /* 10 */ 'PTEST0001' )"; SQL statement:
+insert into tourist (first_name,last_name,nationality,passport_number,id) values (?,?,?,?,?) [23505-240]
+Hibernate: select count(t1_0.id) from tourist t1_0 where t1_0.passport_number='PTEST0001'
+Hibernate: insert into tourist (first_name,last_name,nationality,passport_number,id) values (?,?,?,?,?)
+Hibernate: insert into tourist (first_name,last_name,nationality,passport_number,id) values (?,?,?,?,?)
+Hibernate: insert into tourist (first_name,last_name,nationality,passport_number,id) values (?,?,?,?,?)
+Hibernate: insert into tour_guide (first_name,last_name,phone,vehicle_id,id) values (?,?,?,?,?)
+Hibernate: insert into tour_guide (first_name,last_name,phone,vehicle_id,id) values (?,?,?,?,?)
+Hibernate: insert into tour_bookings (destination,status,tour_date,tour_guide_id,tourist_id,travellers,id) values (?,?,?,?,?,?,?)
+Hibernate: insert into tour_bookings (destination,status,tour_date,tour_guide_id,tourist_id,travellers,id) values (?,?,?,?,?,?,?)
+Hibernate: insert into tour_bookings (destination,status,tour_date,tour_guide_id,tourist_id,travellers,id) values (?,?,?,?,?,?,?)
+Hibernate: insert into tour_bookings (destination,status,tour_date,tour_guide_id,tourist_id,travellers,id) values (?,?,?,?,?,?,?)
+Hibernate: insert into tour_expenses (amount_rwf,item,notes,spent_date,tour_booking_id,id) values (?,?,?,?,?,?)
+Hibernate: insert into tour_expenses (amount_rwf,item,notes,spent_date,tour_booking_id,id) values (?,?,?,?,?,?)
+Hibernate: insert into tourist (first_name,last_name,nationality,passport_number,id) values (?,?,?,?,?)
+Hibernate: insert into tourist (first_name,last_name,nationality,passport_number,id) values (?,?,?,?,?)
+2026-12-16T17:33:53.106+02:00  WARN 9188 --- [           main] org.hibernate.orm.jdbc.error             : HHH000247: ErrorCode: 23505, SQLState: 23505
+2026-12-16T17:33:53.106+02:00  WARN 9188 --- [           main] org.hibernate.orm.jdbc.error             : Unique index or primary key violation: "PUBLIC.CONSTRAINT_E INDEX PUBLIC.CONSTRAINT_INDEX_E ON PUBLIC.TOURIST(PASSPORT_NUMBER NULLS FIRST) VALUES ( /* 15 */ 'PTEST0001' )"; SQL statement:
+insert into tourist (first_name,last_name,nationality,passport_number,id) values (?,?,?,?,?) [23505-240]
+Hibernate: select t1_0.id from tourist t1_0 where t1_0.passport_number=? fetch first ? rows only
+Hibernate: insert into tourist (first_name,last_name,nationality,passport_number,id) values (?,?,?,?,?)
+Hibernate: insert into tourist (first_name,last_name,nationality,passport_number,id) values (?,?,?,?,?)
+Hibernate: insert into tourist (first_name,last_name,nationality,passport_number,id) values (?,?,?,?,?)
+Hibernate: insert into tour_guide (first_name,last_name,phone,vehicle_id,id) values (?,?,?,?,?)
+Hibernate: insert into tour_guide (first_name,last_name,phone,vehicle_id,id) values (?,?,?,?,?)
+Hibernate: insert into tour_bookings (destination,status,tour_date,tour_guide_id,tourist_id,travellers,id) values (?,?,?,?,?,?,?)
+Hibernate: insert into tour_bookings (destination,status,tour_date,tour_guide_id,tourist_id,travellers,id) values (?,?,?,?,?,?,?)
+Hibernate: insert into tour_bookings (destination,status,tour_date,tour_guide_id,tourist_id,travellers,id) values (?,?,?,?,?,?,?)
+Hibernate: insert into tour_bookings (destination,status,tour_date,tour_guide_id,tourist_id,travellers,id) values (?,?,?,?,?,?,?)
+Hibernate: insert into tour_expenses (amount_rwf,item,notes,spent_date,tour_booking_id,id) values (?,?,?,?,?,?)
+Hibernate: insert into tour_expenses (amount_rwf,item,notes,spent_date,tour_booking_id,id) values (?,?,?,?,?,?)
+Hibernate: select tb1_0.id,tb1_0.destination,tb1_0.status,tb1_0.tour_date,tb1_0.tour_guide_id,tb1_0.tourist_id,tb1_0.travellers from tour_bookings tb1_0 where tb1_0.status=? order by tb1_0.tour_date
+Hibernate: select tg1_0.id,tg1_0.first_name,tg1_0.last_name,tg1_0.phone,v1_0.id,v1_0.fleet_number,v1_0.name,l1_0.tour_guide_id,l1_1.id,l1_1.name from tour_guide tg1_0 left join vehicle v1_0 on v1_0.id=tg1_0.vehicle_id left join tour_guide_language l1_0 on tg1_0.id=l1_0.tour_guide_id left join language l1_1 on l1_1.id=l1_0.language_id where tg1_0.id=?
+Hibernate: select t1_0.id,t1_0.first_name,t1_0.last_name,t1_0.nationality,t1_0.passport_number from tourist t1_0 where t1_0.id=?
+Hibernate: select tg1_0.id,tg1_0.first_name,tg1_0.last_name,tg1_0.phone,v1_0.id,v1_0.fleet_number,v1_0.name,l1_0.tour_guide_id,l1_1.id,l1_1.name from tour_guide tg1_0 left join vehicle v1_0 on v1_0.id=tg1_0.vehicle_id left join tour_guide_language l1_0 on tg1_0.id=l1_0.tour_guide_id left join language l1_1 on l1_1.id=l1_0.language_id where tg1_0.id=?
+Hibernate: select t1_0.id,t1_0.first_name,t1_0.last_name,t1_0.nationality,t1_0.passport_number from tourist t1_0 where t1_0.id=?
+Hibernate: insert into tourist (first_name,last_name,nationality,passport_number,id) values (?,?,?,?,?)
+Hibernate: insert into tourist (first_name,last_name,nationality,passport_number,id) values (?,?,?,?,?)
+Hibernate: insert into tourist (first_name,last_name,nationality,passport_number,id) values (?,?,?,?,?)
+Hibernate: insert into tour_guide (first_name,last_name,phone,vehicle_id,id) values (?,?,?,?,?)
+Hibernate: insert into tour_guide (first_name,last_name,phone,vehicle_id,id) values (?,?,?,?,?)
+Hibernate: insert into tour_bookings (destination,status,tour_date,tour_guide_id,tourist_id,travellers,id) values (?,?,?,?,?,?,?)
+Hibernate: insert into tour_bookings (destination,status,tour_date,tour_guide_id,tourist_id,travellers,id) values (?,?,?,?,?,?,?)
+Hibernate: insert into tour_bookings (destination,status,tour_date,tour_guide_id,tourist_id,travellers,id) values (?,?,?,?,?,?,?)
+Hibernate: insert into tour_bookings (destination,status,tour_date,tour_guide_id,tourist_id,travellers,id) values (?,?,?,?,?,?,?)
+Hibernate: insert into tour_expenses (amount_rwf,item,notes,spent_date,tour_booking_id,id) values (?,?,?,?,?,?)
+Hibernate: insert into tour_expenses (amount_rwf,item,notes,spent_date,tour_booking_id,id) values (?,?,?,?,?,?)
+Hibernate: select distinct t1_0.id,t1_0.first_name,t1_0.last_name,t1_0.nationality,t1_0.passport_number from tour_bookings tb1_0 join tourist t1_0 on t1_0.id=tb1_0.tourist_id where tb1_0.tour_guide_id=?
+2026-12-16T17:33:53.179+02:00  INFO 9188 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [travel.tourism.traveland_tourism_agency.functional.GuideBookingSearchFunctionalTest]: GuideBookingSearchFunctionalTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-16T17:33:53.195+02:00  INFO 9188 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration travel.tourism.traveland_tourism_agency.TravelandTourismAgencyApplication for test class travel.tourism.traveland_tourism_agency.functional.GuideBookingSearchFunctionalTest
+2026-12-16T17:33:53.196+02:00  INFO 9188 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [travel.tourism.traveland_tourism_agency.functional.GuideBookingSearchFunctionalTest]: GuideBookingSearchFunctionalTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-16T17:33:53.197+02:00  INFO 9188 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [travel.tourism.traveland_tourism_agency.support.ApiTestSupport]: ApiTestSupport does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-16T17:33:53.199+02:00  INFO 9188 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration travel.tourism.traveland_tourism_agency.TravelandTourismAgencyApplication for test class travel.tourism.traveland_tourism_agency.functional.GuideBookingSearchFunctionalTest
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/auth/register
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Content-Length:"116"]
+             Body = {"fullName":"Test User One","email":"test.user1@example.test","password":"Passw0rd1","confirmPassword":"Passw0rd1"}
+
+    Session Attrs = {}
+
+Handler:
+             Type = travel.tourism.traveland_tourism_agency.controller.AuthController
+           Method = travel.tourism.traveland_tourism_agency.controller.AuthController#register(RegisterRequest)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 201
+    Error message = null
+          Headers = [Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = application/json
+             Body = {"id":"7085c8ac-5550-428a-8bac-b5235c6c9c90","fullName":"Test User One","email":"test.user1@example.test"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/auth/login
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Content-Length:"58"]
+             Body = {"email":"test.user1@example.test","password":"Passw0rd1"}
+    Session Attrs = {}
+
+Handler:
+             Type = travel.tourism.traveland_tourism_agency.controller.AuthController
+           Method = travel.tourism.traveland_tourism_agency.controller.AuthController#login(LoginRequest)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = application/json
+             Body = {"token":"eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJ0cmF2ZWxhbmQtdG91cmlzbS1hZ2VuY3kiLCJuYW1lIjoiVGVzdCBVc2VyIE9uZSIsInN1YiI6InRlc3QudXNlcjFAZXhhbXBsZS50ZXN0IiwidWlkIjoiNzA4NWM4YWMtNTU1MC00MjhhLThiYWMtYjUyMzVjNmM5YzkwIiwiZXhwIjoxNzk3NDM4ODM4LCJpYXQiOjE3OTc0MzUyMzh9.MPfcqZLKqjU9B_3TNFBDKfYlwL_-ubPRE7h6LB6KCms","tokenType":"Bearer","expiresAt":"2026-12-16T16:33:58.006943Z","user":{"id":"7085c8ac-5550-428a-8bac-b5235c6c9c90","fullName":"Test User One","email":"test.user1@example.test"}}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/tourists/save
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Authorization:"Bearer eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJ0cmF2ZWxhbmQtdG91cmlzbS1hZ2VuY3kiLCJuYW1lIjoiVGVzdCBVc2VyIE9uZSIsInN1YiI6InRlc3QudXNlcjFAZXhhbXBsZS50ZXN0IiwidWlkIjoiNzA4NWM4YWMtNTU1MC00MjhhLThiYWMtYjUyMzVjNmM5YzkwIiwiZXhwIjoxNzk3NDM4ODM4LCJpYXQiOjE3OTc0MzUyMzh9.MPfcqZLKqjU9B_3TNFBDKfYlwL_-ubPRE7h6LB6KCms", Content-Length:"94"]
+             Body = {"firstName":"Alice","lastName":"Uwase","passportNumber":"PTEST0001","nationality":"Rwandan"}
+
+    Session Attrs = {}
+
+Handler:
+             Type = travel.tourism.traveland_tourism_agency.controller.TouristController
+           Method = travel.tourism.traveland_tourism_agency.controller.TouristController#saveTourist(Tourist)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 201
+    Error message = null
+          Headers = [Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", Content-Type:"text/plain;charset=UTF-8", Content-Length:"26", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = text/plain;charset=UTF-8
+             Body = Tourist saved successfully
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/tour-guides/save
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Authorization:"Bearer eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJ0cmF2ZWxhbmQtdG91cmlzbS1hZ2VuY3kiLCJuYW1lIjoiVGVzdCBVc2VyIE9uZSIsInN1YiI6InRlc3QudXNlcjFAZXhhbXBsZS50ZXN0IiwidWlkIjoiNzA4NWM4YWMtNTU1MC00MjhhLThiYWMtYjUyMzVjNmM5YzkwIiwiZXhwIjoxNzk3NDM4ODM4LCJpYXQiOjE3OTc0MzUyMzh9.MPfcqZLKqjU9B_3TNFBDKfYlwL_-ubPRE7h6LB6KCms", Content-Length:"74"]
+             Body = {"firstName":"G1","lastName":"Guide","phone":"0788123456","languages":[]}
+
+    Session Attrs = {}
+
+Handler:
+             Type = travel.tourism.traveland_tourism_agency.controller.TourGuideController
+           Method = travel.tourism.traveland_tourism_agency.controller.TourGuideController#saveTourGuide(TourGuide)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 201
+    Error message = null
+          Headers = [Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", Content-Type:"text/plain;charset=UTF-8", Content-Length:"29", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = text/plain;charset=UTF-8
+             Body = Tour guide saved successfully
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/tour-bookings/save
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Authorization:"Bearer eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJ0cmF2ZWxhbmQtdG91cmlzbS1hZ2VuY3kiLCJuYW1lIjoiVGVzdCBVc2VyIE9uZSIsInN1YiI6InRlc3QudXNlcjFAZXhhbXBsZS50ZXN0IiwidWlkIjoiNzA4NWM4YWMtNTU1MC00MjhhLThiYWMtYjUyMzVjNmM5YzkwIiwiZXhwIjoxNzk3NDM4ODM4LCJpYXQiOjE3OTc0MzUyMzh9.MPfcqZLKqjU9B_3TNFBDKfYlwL_-ubPRE7h6LB6KCms", Content-Length:"161"]
+             Body = {"tourDate":"2026-12-20","destination":"Trip","travellers":2,"tourist":{"passportNumber":"PTEST0001"},"tourGuide":{"id":"181f429a-55a6-4598-a54d-d8d0165e6404"}}
+
+    Session Attrs = {}
+
+Handler:
+             Type = travel.tourism.traveland_tourism_agency.controller.TourBookingController
+           Method = travel.tourism.traveland_tourism_agency.controller.TourBookingController#saveTourBooking(TourBooking)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 201
+    Error message = null
+          Headers = [Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", Content-Type:"text/plain;charset=UTF-8", Content-Length:"31", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = text/plain;charset=UTF-8
+             Body = Tour booking saved successfully
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = PATCH
+      Request URI = /api/tour-bookings/d2fbd413-27ce-4a94-9d93-d131c0be6dde/status
+       Parameters = {status=[BOOKED]}
+          Headers = [Authorization:"Bearer eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJ0cmF2ZWxhbmQtdG91cmlzbS1hZ2VuY3kiLCJuYW1lIjoiVGVzdCBVc2VyIE9uZSIsInN1YiI6InRlc3QudXNlcjFAZXhhbXBsZS50ZXN0IiwidWlkIjoiNzA4NWM4YWMtNTU1MC00MjhhLThiYWMtYjUyMzVjNmM5YzkwIiwiZXhwIjoxNzk3NDM4ODM4LCJpYXQiOjE3OTc0MzUyMzh9.MPfcqZLKqjU9B_3TNFBDKfYlwL_-ubPRE7h6LB6KCms"]
+             Body = null
+    Session Attrs = {}
+
+Handler:
+             Type = travel.tourism.traveland_tourism_agency.controller.TourBookingController
+           Method = travel.tourism.traveland_tourism_agency.controller.TourBookingController#changeStatus(UUID, TourStatus)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 400
+    Error message = null
+          Headers = [Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", Content-Type:"text/plain;charset=UTF-8", Content-Length:"42", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = text/plain;charset=UTF-8
+             Body = Cannot change status from BOOKED to BOOKED
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = PATCH
+      Request URI = /api/tour-bookings/d2fbd413-27ce-4a94-9d93-d131c0be6dde/status
+       Parameters = {status=[PAID]}
+          Headers = [Authorization:"Bearer eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJ0cmF2ZWxhbmQtdG91cmlzbS1hZ2VuY3kiLCJuYW1lIjoiVGVzdCBVc2VyIE9uZSIsInN1YiI6InRlc3QudXNlcjFAZXhhbXBsZS50ZXN0IiwidWlkIjoiNzA4NWM4YWMtNTU1MC00MjhhLThiYWMtYjUyMzVjNmM5YzkwIiwiZXhwIjoxNzk3NDM4ODM4LCJpYXQiOjE3OTc0MzUyMzh9.MPfcqZLKqjU9B_3TNFBDKfYlwL_-ubPRE7h6LB6KCms"]
+             Body = null
+    Session Attrs = {}
+
+Handler:
+             Type = travel.tourism.traveland_tourism_agency.controller.TourBookingController
+           Method = travel.tourism.traveland_tourism_agency.controller.TourBookingController#changeStatus(UUID, TourStatus)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", Content-Type:"text/plain;charset=UTF-8", Content-Length:"40", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = text/plain;charset=UTF-8
+             Body = Tour booking status updated successfully
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = PATCH
+      Request URI = /api/tour-bookings/d2fbd413-27ce-4a94-9d93-d131c0be6dde/status
+       Parameters = {status=[CONDUCTED]}
+          Headers = [Authorization:"Bearer eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJ0cmF2ZWxhbmQtdG91cmlzbS1hZ2VuY3kiLCJuYW1lIjoiVGVzdCBVc2VyIE9uZSIsInN1YiI6InRlc3QudXNlcjFAZXhhbXBsZS50ZXN0IiwidWlkIjoiNzA4NWM4YWMtNTU1MC00MjhhLThiYWMtYjUyMzVjNmM5YzkwIiwiZXhwIjoxNzk3NDM4ODM4LCJpYXQiOjE3OTc0MzUyMzh9.MPfcqZLKqjU9B_3TNFBDKfYlwL_-ubPRE7h6LB6KCms"]
+             Body = null
+    Session Attrs = {}
+
+Handler:
+             Type = travel.tourism.traveland_tourism_agency.controller.TourBookingController
+           Method = travel.tourism.traveland_tourism_agency.controller.TourBookingController#changeStatus(UUID, TourStatus)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", Content-Type:"text/plain;charset=UTF-8", Content-Length:"40", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = text/plain;charset=UTF-8
+             Body = Tour booking status updated successfully
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = PATCH
+      Request URI = /api/tour-bookings/d2fbd413-27ce-4a94-9d93-d131c0be6dde/status
+       Parameters = {status=[CANCELLED]}
+          Headers = [Authorization:"Bearer eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJ0cmF2ZWxhbmQtdG91cmlzbS1hZ2VuY3kiLCJuYW1lIjoiVGVzdCBVc2VyIE9uZSIsInN1YiI6InRlc3QudXNlcjFAZXhhbXBsZS50ZXN0IiwidWlkIjoiNzA4NWM4YWMtNTU1MC00MjhhLThiYWMtYjUyMzVjNmM5YzkwIiwiZXhwIjoxNzk3NDM4ODM4LCJpYXQiOjE3OTc0MzUyMzh9.MPfcqZLKqjU9B_3TNFBDKfYlwL_-ubPRE7h6LB6KCms"]
+             Body = null
+    Session Attrs = {}
+
+Handler:
+             Type = travel.tourism.traveland_tourism_agency.controller.TourBookingController
+           Method = travel.tourism.traveland_tourism_agency.controller.TourBookingController#changeStatus(UUID, TourStatus)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 400
+    Error message = null
+          Headers = [Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", Content-Type:"text/plain;charset=UTF-8", Content-Length:"48", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = text/plain;charset=UTF-8
+             Body = Cannot change status from CONDUCTED to CANCELLED
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+[ERROR] Tests run: 17, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 5.167 s <<< FAILURE! -- in travel.tourism.traveland_tourism_agency.functional.GuideBookingSearchFunctionalTest
+[ERROR] travel.tourism.traveland_tourism_agency.functional.GuideBookingSearchFunctionalTest.ft22_changeEachStatus -- Time elapsed: 0.577 s <<< FAILURE!
+org.assertj.core.error.AssertJMultipleFailuresError: 
+
+Multiple Failures (3 failures)
+-- failure 1 --
+[HTTP status for change to BOOKED (body: Cannot change status from BOOKED to BOOKED)] 
+expected: 200
+ but was: 400
+at GuideBookingSearchFunctionalTest.ft22_changeEachStatus(GuideBookingSearchFunctionalTest.java:200)
+-- failure 2 --
+[HTTP status for change to CANCELLED (body: Cannot change status from CONDUCTED to CANCELLED)] 
+expected: 200
+ but was: 400
+at GuideBookingSearchFunctionalTest.ft22_changeEachStatus(GuideBookingSearchFunctionalTest.java:200)
+-- failure 3 --
+[stored status after change to CANCELLED] 
+expected: CANCELLED
+ but was: CONDUCTED
+at GuideBookingSearchFunctionalTest.ft22_changeEachStatus(GuideBookingSearchFunctionalTest.java:201)
+	at travel.tourism.traveland_tourism_agency.functional.GuideBookingSearchFunctionalTest.ft22_changeEachStatus(GuideBookingSearchFunctionalTest.java:203)
+
+2026-12-16T17:33:58.347+02:00  INFO 9188 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [travel.tourism.traveland_tourism_agency.functional.LanguageVehicleTouristFunctionalTest]: LanguageVehicleTouristFunctionalTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-16T17:33:58.350+02:00  INFO 9188 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration travel.tourism.traveland_tourism_agency.TravelandTourismAgencyApplication for test class travel.tourism.traveland_tourism_agency.functional.LanguageVehicleTouristFunctionalTest
+2026-12-16T17:33:58.351+02:00  INFO 9188 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [travel.tourism.traveland_tourism_agency.functional.LanguageVehicleTouristFunctionalTest]: LanguageVehicleTouristFunctionalTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-16T17:33:58.352+02:00  INFO 9188 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [travel.tourism.traveland_tourism_agency.support.ApiTestSupport]: ApiTestSupport does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-16T17:33:58.355+02:00  INFO 9188 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration travel.tourism.traveland_tourism_agency.TravelandTourismAgencyApplication for test class travel.tourism.traveland_tourism_agency.functional.LanguageVehicleTouristFunctionalTest
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/auth/register
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Content-Length:"116"]
+             Body = {"fullName":"Test User One","email":"test.user1@example.test","password":"Passw0rd1","confirmPassword":"Passw0rd1"}
+
+    Session Attrs = {}
+
+Handler:
+             Type = travel.tourism.traveland_tourism_agency.controller.AuthController
+           Method = travel.tourism.traveland_tourism_agency.controller.AuthController#register(RegisterRequest)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 201
+    Error message = null
+          Headers = [Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = application/json
+             Body = {"id":"a92143fe-3135-47ba-84f7-757e7da1ea08","fullName":"Test User One","email":"test.user1@example.test"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/auth/login
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Content-Length:"58"]
+             Body = {"email":"test.user1@example.test","password":"Passw0rd1"}
+    Session Attrs = {}
+
+Handler:
+             Type = travel.tourism.traveland_tourism_agency.controller.AuthController
+           Method = travel.tourism.traveland_tourism_agency.controller.AuthController#login(LoginRequest)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = application/json
+             Body = {"token":"eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJ0cmF2ZWxhbmQtdG91cmlzbS1hZ2VuY3kiLCJuYW1lIjoiVGVzdCBVc2VyIE9uZSIsInN1YiI6InRlc3QudXNlcjFAZXhhbXBsZS50ZXN0IiwidWlkIjoiYTkyMTQzZmUtMzEzNS00N2JhLTg0ZjctNzU3ZTdkYTFlYTA4IiwiZXhwIjoxNzk3NDM4ODM5LCJpYXQiOjE3OTc0MzUyMzl9.f88GYpYbIeXV5dihZ_EBVPqYKIgbizhqHhpt-My7gmk","tokenType":"Bearer","expiresAt":"2026-12-16T16:33:59.968931Z","user":{"id":"a92143fe-3135-47ba-84f7-757e7da1ea08","fullName":"Test User One","email":"test.user1@example.test"}}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/vehicles/save
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Authorization:"Bearer eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJ0cmF2ZWxhbmQtdG91cmlzbS1hZ2VuY3kiLCJuYW1lIjoiVGVzdCBVc2VyIE9uZSIsInN1YiI6InRlc3QudXNlcjFAZXhhbXBsZS50ZXN0IiwidWlkIjoiYTkyMTQzZmUtMzEzNS00N2JhLTg0ZjctNzU3ZTdkYTFlYTA4IiwiZXhwIjoxNzk3NDM4ODM5LCJpYXQiOjE3OTc0MzUyMzl9.f88GYpYbIeXV5dihZ_EBVPqYKIgbizhqHhpt-My7gmk", Content-Length:"39"]
+             Body = {"fleetNumber":3,"name":"Land Cruiser"}
+    Session Attrs = {}
+
+Handler:
+             Type = travel.tourism.traveland_tourism_agency.controller.VehicleController
+           Method = travel.tourism.traveland_tourism_agency.controller.VehicleController#saveVehicle(Vehicle)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 201
+    Error message = null
+          Headers = [Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", Content-Type:"text/plain;charset=UTF-8", Content-Length:"26", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = text/plain;charset=UTF-8
+             Body = Vehicle saved successfully
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = GET
+      Request URI = /api/vehicles/3
+       Parameters = {}
+          Headers = [Authorization:"Bearer eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJ0cmF2ZWxhbmQtdG91cmlzbS1hZ2VuY3kiLCJuYW1lIjoiVGVzdCBVc2VyIE9uZSIsInN1YiI6InRlc3QudXNlcjFAZXhhbXBsZS50ZXN0IiwidWlkIjoiYTkyMTQzZmUtMzEzNS00N2JhLTg0ZjctNzU3ZTdkYTFlYTA4IiwiZXhwIjoxNzk3NDM4ODM5LCJpYXQiOjE3OTc0MzUyMzl9.f88GYpYbIeXV5dihZ_EBVPqYKIgbizhqHhpt-My7gmk"]
+             Body = null
+    Session Attrs = {}
+
+Handler:
+             Type = travel.tourism.traveland_tourism_agency.controller.VehicleController
+           Method = travel.tourism.traveland_tourism_agency.controller.VehicleController#getVehicleById(UUID)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = org.springframework.web.method.annotation.MethodArgumentTypeMismatchException
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 400
+    Error message = null
+          Headers = [Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = application/json
+             Body = {"status":400,"message":"Invalid value '3' for parameter 'id'. A valid UUID is required","timestamp":"2026-12-16T15:33:59.979812Z"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+[FT-01] create response body: Language saved successfully
+[ERROR] Tests run: 12, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 2.530 s <<< FAILURE! -- in travel.tourism.traveland_tourism_agency.functional.LanguageVehicleTouristFunctionalTest
+[ERROR] travel.tourism.traveland_tourism_agency.functional.LanguageVehicleTouristFunctionalTest.ft04b_vehicleByFleetNumber -- Time elapsed: 0.175 s <<< FAILURE!
+java.lang.AssertionError: Status expected:<200> but was:<400>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:62)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:129)
+	at org.springframework.test.web.servlet.result.StatusResultMatchers.lambda$matcher$0(StatusResultMatchers.java:600)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:212)
+	at travel.tourism.traveland_tourism_agency.functional.LanguageVehicleTouristFunctionalTest.ft04b_vehicleByFleetNumber(LanguageVehicleTouristFunctionalTest.java:80)
+
+2026-12-16T17:34:00.879+02:00  INFO 9188 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [travel.tourism.traveland_tourism_agency.functional.AuthFunctionalTest]: AuthFunctionalTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-16T17:34:00.882+02:00  INFO 9188 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration travel.tourism.traveland_tourism_agency.TravelandTourismAgencyApplication for test class travel.tourism.traveland_tourism_agency.functional.AuthFunctionalTest
+2026-12-16T17:34:00.883+02:00  INFO 9188 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [travel.tourism.traveland_tourism_agency.functional.AuthFunctionalTest]: AuthFunctionalTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-16T17:34:00.883+02:00  INFO 9188 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [travel.tourism.traveland_tourism_agency.support.ApiTestSupport]: ApiTestSupport does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-16T17:34:00.884+02:00  INFO 9188 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration travel.tourism.traveland_tourism_agency.TravelandTourismAgencyApplication for test class travel.tourism.traveland_tourism_agency.functional.AuthFunctionalTest
+[FT-50] configured threshold N = 3
+2026-12-16T17:34:03.180+02:00  INFO 9188 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [travel.tourism.traveland_tourism_agency.functional.ExpenseStatsPagingFunctionalTest]: ExpenseStatsPagingFunctionalTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-16T17:34:03.183+02:00  INFO 9188 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration travel.tourism.traveland_tourism_agency.TravelandTourismAgencyApplication for test class travel.tourism.traveland_tourism_agency.functional.ExpenseStatsPagingFunctionalTest
+2026-12-16T17:34:03.184+02:00  INFO 9188 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [travel.tourism.traveland_tourism_agency.functional.ExpenseStatsPagingFunctionalTest]: ExpenseStatsPagingFunctionalTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-16T17:34:03.185+02:00  INFO 9188 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [travel.tourism.traveland_tourism_agency.support.ApiTestSupport]: ApiTestSupport does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-16T17:34:03.188+02:00  INFO 9188 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration travel.tourism.traveland_tourism_agency.TravelandTourismAgencyApplication for test class travel.tourism.traveland_tourism_agency.functional.ExpenseStatsPagingFunctionalTest
+[FT-29] create response body: Tour expense saved successfully
+[FT-36] second G1 booking on the same day via the API -> HTTP 409 Tour guide is already booked on that date; inserted through the repository instead
+[ERROR] Failures: 
+[ERROR]   GuideBookingSearchFunctionalTest.ft22_changeEachStatus:203 
+Multiple Failures (3 failures)
+-- failure 1 --
+[HTTP status for change to BOOKED (body: Cannot change status from BOOKED to BOOKED)] 
+expected: 200
+ but was: 400
+at GuideBookingSearchFunctionalTest.ft22_changeEachStatus(GuideBookingSearchFunctionalTest.java:200)
+-- failure 2 --
+[HTTP status for change to CANCELLED (body: Cannot change status from CONDUCTED to CANCELLED)] 
+expected: 200
+ but was: 400
+at GuideBookingSearchFunctionalTest.ft22_changeEachStatus(GuideBookingSearchFunctionalTest.java:200)
+-- failure 3 --
+[stored status after change to CANCELLED] 
+expected: CANCELLED
+ but was: CONDUCTED
+at GuideBookingSearchFunctionalTest.ft22_changeEachStatus(GuideBookingSearchFunctionalTest.java:201)
+[ERROR]   LanguageVehicleTouristFunctionalTest.ft04b_vehicleByFleetNumber:80 Status expected:<200> but was:<400>
+[ERROR]   TourBookingServiceTest.ut09_changeToEachStatus:60 
+expected: "Tour booking status updated successfully"
+ but was: "Cannot change status from BOOKED to BOOKED"
+[ERROR]   TourBookingServiceTest.ut09_changeToEachStatus:60 
+expected: "Tour booking status updated successfully"
+ but was: "Cannot change status from BOOKED to CONDUCTED"
+[ERROR] Tests run: 103, Failures: 4, Errors: 0, Skipped: 0
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.6:test (default-test) on project traveland-tourism-agency: There are test failures.
+[ERROR] 
+[ERROR] See /Users/macbookpro15inch/Desktop/stt/traveland-tourism-agency /backend/target/surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: travel.tourism.traveland_tourism_agency.integration.SecurityFilterIntegrationTest
+-------------------------------------------------------------------------------
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.352 s -- in travel.tourism.traveland_tourism_agency.integration.SecurityFilterIntegrationTest

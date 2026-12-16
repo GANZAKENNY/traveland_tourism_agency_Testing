@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>VehicleService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">traveland-tourism-agency</a> &gt; <a href="index.source.html" class="el_package">travel.tourism.traveland_tourism_agency.service</a> &gt; <span class="el_source">VehicleService.java</span></div><h1>VehicleService.java</h1><pre class="source lang-java linenums">package travel.tourism.traveland_tourism_agency.service;
+
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import travel.tourism.traveland_tourism_agency.domain.Vehicle;
+import travel.tourism.traveland_tourism_agency.repository.TourGuideRepository;
+import travel.tourism.traveland_tourism_agency.repository.VehicleRepository;
+
+@Service 
+<span class="fc" id="L15">public class VehicleService {</span>
+    @Autowired
+    private VehicleRepository vehicleRepository;
+
+    @Autowired
+    private TourGuideRepository tourGuideRepository;
+
+    public String saveVehicle(Vehicle vehicle) {
+<span class="fc bfc" id="L23" title="All 2 branches covered.">        if (vehicleRepository.existsByFleetNumber(vehicle.getFleetNumber())) {</span>
+<span class="fc" id="L24">            return &quot;A vehicle with that fleetNumber already exists&quot;;</span>
+        }
+<span class="fc" id="L26">        vehicleRepository.save(vehicle);</span>
+<span class="fc" id="L27">        return &quot;Vehicle saved successfully&quot;;</span>
+    }
+
+    public List&lt;Vehicle&gt; getAllVehicles() {
+<span class="nc" id="L31">        return vehicleRepository.findAll();</span>
+    }
+
+    public Optional&lt;Vehicle&gt; getVehicleById(UUID id) {
+<span class="fc" id="L35">        return vehicleRepository.findById(id);</span>
+    }
+
+    public Optional&lt;Vehicle&gt; getVehicleByFleetNumber(int fleetNumber) {
+<span class="fc" id="L39">        return vehicleRepository.findByFleetNumber(fleetNumber);</span>
+    }
+
+    public List&lt;Vehicle&gt; getFreeVehicles() {
+<span class="fc" id="L43">        return vehicleRepository.findFreeVehicles();</span>
+    }
+
+    public String updateVehicle(UUID id, Vehicle vehicle) {
+<span class="fc" id="L47">        Optional&lt;Vehicle&gt; existing = vehicleRepository.findById(id);</span>
+<span class="pc bpc" id="L48" title="1 of 2 branches missed.">        if (existing.isEmpty()) {</span>
+<span class="nc" id="L49">            return &quot;The vehicle with that id does not exist&quot;;</span>
+        }
+        // the fleetNumber is the business key, only the name changes
+<span class="fc" id="L52">        Vehicle v = existing.get();</span>
+<span class="fc" id="L53">        v.setName(vehicle.getName());</span>
+<span class="fc" id="L54">        vehicleRepository.save(v);</span>
+<span class="fc" id="L55">        return &quot;Vehicle updated successfully&quot;;</span>
+    }
+
+    public String deleteVehicle(UUID id) {
+<span class="fc" id="L59">        Optional&lt;Vehicle&gt; vehicle = vehicleRepository.findById(id);</span>
+<span class="pc bpc" id="L60" title="1 of 2 branches missed.">        if (vehicle.isEmpty()) {</span>
+<span class="nc" id="L61">            return &quot;The vehicle with that id does not exist&quot;;</span>
+        }
+<span class="pc bpc" id="L63" title="1 of 2 branches missed.">        if (tourGuideRepository.existsByVehicle(vehicle.get())) {</span>
+<span class="nc" id="L64">            return &quot;That vehicle is used by a tour guide&quot;;</span>
+        }
+<span class="fc" id="L66">        vehicleRepository.deleteById(id);</span>
+<span class="fc" id="L67">        return &quot;Vehicle deleted successfully&quot;;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

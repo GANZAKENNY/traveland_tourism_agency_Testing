@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>LanguageController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">traveland-tourism-agency</a> &gt; <a href="index.source.html" class="el_package">travel.tourism.traveland_tourism_agency.controller</a> &gt; <span class="el_source">LanguageController.java</span></div><h1>LanguageController.java</h1><pre class="source lang-java linenums">package travel.tourism.traveland_tourism_agency.controller;
+
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import jakarta.validation.Valid;
+
+import travel.tourism.traveland_tourism_agency.domain.Language;
+import travel.tourism.traveland_tourism_agency.service.LanguageService;
+@RestController 
+@RequestMapping(&quot;/api/languages&quot;)
+<span class="fc" id="L25">public class LanguageController {</span>
+
+    @Autowired 
+    private LanguageService languageService;
+
+    @PostMapping(&quot;/save&quot;)
+    public ResponseEntity&lt;String&gt; saveLanguage(@Valid @RequestBody Language language) {
+<span class="fc" id="L32">        String result = languageService.saveLanguage(language);</span>
+<span class="pc bpc" id="L33" title="1 of 2 branches missed.">        if (result.equals(&quot;Language saved successfully&quot;)) {</span>
+<span class="fc" id="L34">        return new ResponseEntity&lt;&gt;(result, HttpStatus.CREATED);</span>
+        }
+<span class="nc" id="L36">        return new ResponseEntity&lt;&gt;(result, HttpStatus.CONFLICT);</span>
+    }
+
+    @GetMapping (&quot;/all&quot;)
+    public ResponseEntity&lt;List&lt;Language&gt;&gt; getAllLanguages() {
+<span class="fc" id="L41">        return new ResponseEntity&lt;&gt;(languageService.getAllLanguages(), HttpStatus.OK);</span>
+}
+
+   @GetMapping (&quot;/unused&quot;)
+   public ResponseEntity&lt;List&lt;Language&gt;&gt; getUnusedLanguages() {
+<span class="fc" id="L46">        return new ResponseEntity&lt;&gt;(languageService.getUnusedLanguages(), HttpStatus.OK);</span>
+    }
+
+
+    @GetMapping (&quot;/{id}&quot;)
+    public ResponseEntity&lt;?&gt; getLanguageById(@PathVariable UUID id) {
+<span class="fc" id="L52">        Optional&lt;Language&gt; language = languageService.getLanguageById(id);</span>
+<span class="fc bfc" id="L53" title="All 2 branches covered.">        if (language.isPresent()) {</span>
+<span class="fc" id="L54">            return new ResponseEntity&lt;&gt;(language.get(), HttpStatus.OK);</span>
+        }
+<span class="fc" id="L56">        return new ResponseEntity&lt;&gt;(&quot;The language with that id does not exist&quot;, HttpStatus.NOT_FOUND);</span>
+    }
+
+    @PutMapping (&quot;/update/{id}&quot;)
+    public ResponseEntity&lt;String&gt; updateLanguage(@PathVariable UUID id, @Valid @RequestBody Language language) {
+<span class="fc" id="L61">        String result = languageService.updateLanguage(id, language);</span>
+<span class="fc bfc" id="L62" title="All 2 branches covered.">        if (result.equals(&quot;Language updated successfully&quot;)) {</span>
+<span class="fc" id="L63">            return new ResponseEntity&lt;&gt;(result, HttpStatus.OK);</span>
+        }
+<span class="pc bpc" id="L65" title="1 of 2 branches missed.">        if (result.equals(&quot;That language already exists&quot;)) {</span>
+<span class="nc" id="L66">            return new ResponseEntity&lt;&gt;(result, HttpStatus.CONFLICT);</span>
+        }
+<span class="fc" id="L68">        return new ResponseEntity&lt;&gt;(result, HttpStatus.NOT_FOUND);</span>
+    }
+
+
+    @DeleteMapping (&quot;/delete/{id}&quot;)
+    public ResponseEntity&lt;String&gt; deleteLanguage(@PathVariable UUID id) {
+<span class="fc" id="L74">        String result = languageService.deleteLanguage(id);</span>
+<span class="fc bfc" id="L75" title="All 2 branches covered.">        if (result.equals(&quot;Language deleted successfully&quot;)) {</span>
+<span class="fc" id="L76">            return new ResponseEntity&lt;&gt;(result, HttpStatus.OK);</span>
+<span class="pc bpc" id="L77" title="1 of 2 branches missed.">        }else if (result.equals(&quot;Some tour guides still hold that language&quot;)) {</span>
+<span class="nc" id="L78">            return new ResponseEntity&lt;&gt;(result, HttpStatus.CONFLICT);</span>
+        }
+<span class="fc" id="L80">        return new ResponseEntity&lt;&gt;(result, HttpStatus.NOT_FOUND);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

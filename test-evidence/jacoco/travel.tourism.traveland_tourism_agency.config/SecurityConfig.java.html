@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>SecurityConfig.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">traveland-tourism-agency</a> &gt; <a href="index.source.html" class="el_package">travel.tourism.traveland_tourism_agency.config</a> &gt; <span class="el_source">SecurityConfig.java</span></div><h1>SecurityConfig.java</h1><pre class="source lang-java linenums">package travel.tourism.traveland_tourism_agency.config;
+
+import java.nio.charset.StandardCharsets;
+import java.util.List;
+
+import javax.crypto.SecretKey;
+import javax.crypto.spec.SecretKeySpec;
+
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
+import org.springframework.security.config.Customizer;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.oauth2.core.DelegatingOAuth2TokenValidator;
+import org.springframework.security.oauth2.jose.jws.MacAlgorithm;
+import org.springframework.security.oauth2.jwt.JwtDecoder;
+import org.springframework.security.oauth2.jwt.JwtEncoder;
+import org.springframework.security.oauth2.jwt.JwtValidators;
+import org.springframework.security.oauth2.jwt.NimbusJwtDecoder;
+import org.springframework.security.oauth2.jwt.NimbusJwtEncoder;
+import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.CorsConfigurationSource;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+
+import com.nimbusds.jose.jwk.source.ImmutableSecret;
+
+import travel.tourism.traveland_tourism_agency.security.JwtService;
+import travel.tourism.traveland_tourism_agency.security.RestAuthenticationEntryPoint;
+
+@Configuration
+<span class="fc" id="L36">public class SecurityConfig {</span>
+
+    @Value(&quot;${app.jwt.secret}&quot;)
+    private String jwtSecret;
+
+    @Value(&quot;${app.cors.allowed-origins}&quot;)
+    private List&lt;String&gt; allowedOrigins;
+
+    @Bean
+    public SecurityFilterChain securityFilterChain(HttpSecurity http,
+                                                   RestAuthenticationEntryPoint entryPoint) throws Exception {
+<span class="fc" id="L47">        http</span>
+<span class="fc" id="L48">                .csrf(csrf -&gt; csrf.disable())</span>
+<span class="fc" id="L49">                .cors(Customizer.withDefaults())</span>
+<span class="fc" id="L50">                .sessionManagement(s -&gt; s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))</span>
+<span class="fc" id="L51">                .authorizeHttpRequests(auth -&gt; auth</span>
+<span class="fc" id="L52">                        .requestMatchers(HttpMethod.OPTIONS, &quot;/**&quot;).permitAll()</span>
+<span class="fc" id="L53">                        .requestMatchers(&quot;/api/auth/register&quot;, &quot;/api/auth/login&quot;, &quot;/error&quot;).permitAll()</span>
+                        // every endpoint of sections 1-8 requires a valid token (REQ-SF48)
+<span class="fc" id="L55">                        .anyRequest().authenticated())</span>
+<span class="fc" id="L56">                .oauth2ResourceServer(oauth -&gt; oauth</span>
+<span class="fc" id="L57">                        .jwt(Customizer.withDefaults())</span>
+<span class="fc" id="L58">                        .authenticationEntryPoint(entryPoint))</span>
+<span class="fc" id="L59">                .exceptionHandling(e -&gt; e.authenticationEntryPoint(entryPoint));</span>
+<span class="fc" id="L60">        return http.build();</span>
+    }
+
+    @Bean
+    public PasswordEncoder passwordEncoder() {
+<span class="fc" id="L65">        return new BCryptPasswordEncoder();</span>
+    }
+
+    @Bean
+    public JwtEncoder jwtEncoder() {
+<span class="fc" id="L70">        return new NimbusJwtEncoder(new ImmutableSecret&lt;&gt;(secretKey()));</span>
+    }
+
+    @Bean
+    public JwtDecoder jwtDecoder() {
+<span class="fc" id="L75">        NimbusJwtDecoder decoder = NimbusJwtDecoder.withSecretKey(secretKey())</span>
+<span class="fc" id="L76">                .macAlgorithm(MacAlgorithm.HS256)</span>
+<span class="fc" id="L77">                .build();</span>
+        // checks signature, expiry and issuer
+<span class="fc" id="L79">        decoder.setJwtValidator(new DelegatingOAuth2TokenValidator&lt;&gt;(</span>
+<span class="fc" id="L80">                JwtValidators.createDefaultWithIssuer(JwtService.ISSUER)));</span>
+<span class="fc" id="L81">        return decoder;</span>
+    }
+
+    @Bean
+    public CorsConfigurationSource corsConfigurationSource() {
+<span class="fc" id="L86">        CorsConfiguration config = new CorsConfiguration();</span>
+<span class="fc" id="L87">        config.setAllowedOrigins(allowedOrigins);</span>
+<span class="fc" id="L88">        config.setAllowedMethods(List.of(&quot;GET&quot;, &quot;POST&quot;, &quot;PUT&quot;, &quot;PATCH&quot;, &quot;DELETE&quot;, &quot;OPTIONS&quot;));</span>
+<span class="fc" id="L89">        config.setAllowedHeaders(List.of(&quot;Authorization&quot;, &quot;Content-Type&quot;));</span>
+<span class="fc" id="L90">        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();</span>
+<span class="fc" id="L91">        source.registerCorsConfiguration(&quot;/api/**&quot;, config);</span>
+<span class="fc" id="L92">        return source;</span>
+    }
+
+    private SecretKey secretKey() {
+<span class="fc" id="L96">        byte[] bytes = jwtSecret.getBytes(StandardCharsets.UTF_8);</span>
+<span class="fc bfc" id="L97" title="All 2 branches covered.">        if (bytes.length &lt; 32) {</span>
+<span class="fc" id="L98">            throw new IllegalStateException(&quot;app.jwt.secret must be at least 32 bytes long&quot;);</span>
+        }
+<span class="fc" id="L100">        return new SecretKeySpec(bytes, &quot;HmacSHA256&quot;);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

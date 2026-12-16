@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>TouristService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">traveland-tourism-agency</a> &gt; <a href="index.source.html" class="el_package">travel.tourism.traveland_tourism_agency.service</a> &gt; <span class="el_source">TouristService.java</span></div><h1>TouristService.java</h1><pre class="source lang-java linenums">package travel.tourism.traveland_tourism_agency.service;
+
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import travel.tourism.traveland_tourism_agency.domain.Tourist;
+import travel.tourism.traveland_tourism_agency.repository.TourBookingRepository;
+import travel.tourism.traveland_tourism_agency.repository.TouristRepository;
+
+@Service 
+<span class="fc" id="L15">public class TouristService {</span>
+    @Autowired
+    private TouristRepository touristRepository;
+
+    @Autowired
+    private TourBookingRepository tourBookingRepository;
+
+    public String saveTourist(Tourist tourist) {
+<span class="fc bfc" id="L23" title="All 2 branches covered.">        if (touristRepository.existsByPassportNumber(tourist.getPassportNumber())) {</span>
+<span class="fc" id="L24">            return &quot;A tourist with that passportNumber already exists&quot;;</span>
+        }
+<span class="fc" id="L26">        touristRepository.save(tourist);</span>
+<span class="fc" id="L27">        return &quot;Tourist saved successfully&quot;;</span>
+    }
+
+    public List&lt;Tourist&gt; getAllTourists() {
+<span class="fc" id="L31">        return touristRepository.findAll();</span>
+    }
+
+    public Optional&lt;Tourist&gt; getTouristById(UUID id) {
+<span class="fc" id="L35">        return touristRepository.findById(id);</span>
+    }
+
+    public List&lt;Tourist&gt; getTouristsByNationality(String nationality) {
+<span class="fc" id="L39">        return touristRepository.findByNationalityIgnoreCaseOrderByLastNameAsc(nationality);</span>
+    }
+
+    public List&lt;Tourist&gt; getTouristsOfTourGuide(UUID tourGuideId) {
+<span class="fc" id="L43">        return touristRepository.findTouristsOfTourGuide(tourGuideId);</span>
+    }
+
+    public String updateTourist(UUID id, Tourist tourist) {
+<span class="fc" id="L47">        Optional&lt;Tourist&gt; existing = touristRepository.findById(id);</span>
+<span class="pc bpc" id="L48" title="1 of 2 branches missed.">        if (existing.isEmpty()) {</span>
+<span class="nc" id="L49">            return &quot;The tourist with that id does not exist&quot;;</span>
+        }
+        // passportNumber is the business key, it does not change
+<span class="fc" id="L52">        Tourist t = existing.get();</span>
+<span class="fc" id="L53">        t.setFirstName(tourist.getFirstName());</span>
+<span class="fc" id="L54">        t.setLastName(tourist.getLastName());</span>
+<span class="fc" id="L55">        t.setNationality(tourist.getNationality());</span>
+<span class="fc" id="L56">        touristRepository.save(t);</span>
+<span class="fc" id="L57">        return &quot;Tourist updated successfully&quot;;</span>
+    }
+
+    public String deleteTourist(UUID id) {
+<span class="fc" id="L61">        Optional&lt;Tourist&gt; tourist = touristRepository.findById(id);</span>
+<span class="pc bpc" id="L62" title="1 of 2 branches missed.">        if (tourist.isEmpty()) {</span>
+<span class="nc" id="L63">            return &quot;The tourist with that id does not exist&quot;;</span>
+        }
+<span class="pc bpc" id="L65" title="1 of 2 branches missed.">        if (tourBookingRepository.existsByTourist(tourist.get())) {</span>
+<span class="nc" id="L66">            return &quot;That tourist has tour bookings, delete them first&quot;;</span>
+        }
+<span class="fc" id="L68">        touristRepository.deleteById(id);</span>
+<span class="fc" id="L69">        return &quot;Tourist deleted successfully&quot;;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

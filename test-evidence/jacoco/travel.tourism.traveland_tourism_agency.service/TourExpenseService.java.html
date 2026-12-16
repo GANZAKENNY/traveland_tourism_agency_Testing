@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>TourExpenseService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">traveland-tourism-agency</a> &gt; <a href="index.source.html" class="el_package">travel.tourism.traveland_tourism_agency.service</a> &gt; <span class="el_source">TourExpenseService.java</span></div><h1>TourExpenseService.java</h1><pre class="source lang-java linenums">package travel.tourism.traveland_tourism_agency.service;
+
+import java.time.LocalDate;
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import travel.tourism.traveland_tourism_agency.domain.TourBooking;
+import travel.tourism.traveland_tourism_agency.domain.TourExpense;
+import travel.tourism.traveland_tourism_agency.domain.TourStatus;
+import travel.tourism.traveland_tourism_agency.repository.TourBookingRepository;
+import travel.tourism.traveland_tourism_agency.repository.TourExpenseRepository;
+
+@Service 
+<span class="fc" id="L18">public class TourExpenseService {</span>
+   @Autowired
+    private TourExpenseRepository tourExpenseRepository;
+
+    @Autowired
+    private TourBookingRepository tourBookingRepository;
+
+    public String saveTourExpense(TourExpense tourExpense, UUID tourBookingId) {
+<span class="fc" id="L26">        Optional&lt;TourBooking&gt; tourBooking = tourBookingRepository.findById(tourBookingId);</span>
+<span class="fc bfc" id="L27" title="All 2 branches covered.">        if (tourBooking.isEmpty()) {</span>
+<span class="fc" id="L28">            return &quot;The tour booking with that id does not exist&quot;;</span>
+        }
+<span class="fc bfc" id="L30" title="All 2 branches covered.">        if (tourBooking.get().getStatus() != TourStatus.CONDUCTED) {</span>
+<span class="fc" id="L31">            return &quot;Tour expenses are only for CONDUCTED tour bookings&quot;;</span>
+        }
+<span class="fc" id="L33">        tourExpense.setSpentDate(LocalDate.now());</span>
+<span class="fc" id="L34">        tourExpense.setTourBooking(tourBooking.get());</span>
+<span class="fc" id="L35">        tourExpenseRepository.save(tourExpense);</span>
+<span class="fc" id="L36">        return &quot;Tour expense saved successfully&quot;;</span>
+    }
+
+    public List&lt;TourExpense&gt; getAllTourExpenses() {
+<span class="fc" id="L40">        return tourExpenseRepository.findAll();</span>
+    }
+
+    public List&lt;TourExpense&gt; getTouristHistory(String passportNumber) {
+<span class="fc" id="L44">        return tourExpenseRepository.findTouristHistory(passportNumber);</span>
+    }
+
+    public String deleteTourExpense(UUID id) {
+<span class="fc bfc" id="L48" title="All 2 branches covered.">        if (!tourExpenseRepository.existsById(id)) {</span>
+<span class="fc" id="L49">            return &quot;The tour expense with that id does not exist&quot;;</span>
+        }
+<span class="fc" id="L51">        tourExpenseRepository.deleteById(id);</span>
+<span class="fc" id="L52">        return &quot;Tour expense deleted successfully&quot;;</span>
+    } 
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

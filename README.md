@@ -1,75 +1,72 @@
-# Travel and Tourism Agency – Backend
+# Traveland Tourism Agency
 
-- **Name:** Ganza Kenny
-- **Student ID:** 27550
-- **Project:** Travel and Tourism Agency (Web Technology and Internet, AUCA – Mid-Term Project)
+Full-stack system for the Travel and Tourism Agency SRS:
 
-Spring Boot + Spring Data JPA + PostgreSQL backend for a Rwandan tour operator: tourists book guided tours, each tour guide drives one vehicle and speaks several languages, a tour booking goes BOOKED → PAID → CONDUCTED (or CANCELLED), and tour expenses are recorded once a tour is CONDUCTED.
+| Part | Tech | Folder |
+|------|------|--------|
+| REST API | Spring Boot 4, Spring Data JPA, Spring Security (JWT), Bean Validation | `backend/` |
+| Database | PostgreSQL | — |
+| Web client | React 19 + Vite + React Router | `frontend/` |
 
-## Entities
+## Running it
 
-| Entity | Table | Relationships |
-|---|---|---|
-| Language | `language` | `@ManyToMany(mappedBy = "languages")` tourGuides (`@JsonIgnore`) |
-| Vehicle | `vehicle` | none |
-| TourGuide | `tour_guide` | `@ManyToOne` vehicle, `@ManyToMany` languages (`tour_guide_language`) |
-| Tourist | `tourist` | none (`passportNumber` unique) |
-| TourBooking | `tour_booking` | `@ManyToOne` tourist, `@ManyToOne` tourGuide, `TourStatus` enum |
-| TourExpense | `tour_expense` | `@ManyToOne` tourBooking |
+### 1. Database
+Create a PostgreSQL database called `traveland_tourism_agency`. Tables are created automatically
+(`ddl-auto=update`). Connection settings live in `backend/src/main/resources/application.properties`
+and can be overridden with `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`.
 
-## Requirements
-
-- Java 21
-- PostgreSQL running on `localhost:5432`
-
-## Steps to run
-
-1. Create the database:
-   ```sql
-   CREATE DATABASE travel_tourism_agency;
-   ```
-2. Check the username and password in `src/main/resources/application.properties`.
-3. Start the API:
-   ```bash
-   ./mvnw spring-boot:run
-   ```
-   The tables are created automatically (`spring.jpa.hibernate.ddl-auto=update`). The API runs on `http://localhost:8080`.
-4. Import `traveland-tourism-agency-midterm.postman_collection.json` into Postman. One folder per part, each request named by its requirement ID (A2, B1, ..., F2, Bonus). The collection variables (`tourGuideId`, `bookedId`, `conductedId`, ...) must be replaced with the ids from your own database (`GET /api/.../all`).
-
-## Endpoints
-
-| ID | Method | Path |
-|---|---|---|
-| A2 | POST/GET/PUT/DELETE | `/api/{languages,vehicles,tour-guides,tourists,tour-bookings}/{save,all,{id},update/{id},delete/{id}}` |
-| B1 | GET | `/api/tourists/by-nationality?nationality=kenyan` |
-| B2 | GET | `/api/tour-bookings/by-status?status=BOOKED` |
-| B3 | GET | `/api/tour-bookings/between?start=2026-10-01&end=2026-10-31` |
-| C1 | GET | `/api/tour-guides/by-language?name=english` |
-| C2 | GET | `/api/vehicles/free` |
-| C3 | GET | `/api/languages/unused` |
-| C4 | GET | `/api/tourists/of-tour-guide/{tourGuideId}` |
-| D1 | POST | `/api/tour-bookings/save` |
-| D2 | PATCH | `/api/tour-bookings/{id}/status?status=PAID` |
-| D3 | PUT | `/api/tour-guides/{tourGuideId}/languages/{languageId}` |
-| D4 | PATCH | `/api/tour-guides/{tourGuideId}/vehicle?fleetNumber=4` |
-| E1 | POST | `/api/tour-expenses/save?tourBookingId=...` |
-| E2 | GET | `/api/tour-expenses/tourist/{passportNumber}` |
-| E3 | DELETE | `/api/tour-expenses/delete/{id}` and `/api/tour-bookings/delete/{id}` |
-| F1 | GET | `/api/tour-bookings/stats/by-status` |
-| F2 | PATCH | `/api/tour-bookings/cancel-day?tourGuideId=...&date=2026-10-20` |
-| Bonus | GET | `/api/dashboard/summary` |
-| Bonus | GET | `/api/tour-bookings/page?page=0&size=5&sort=tourDate,desc` |
-
-## Request bodies
-
-Tour guide (vehicle by fleetNumber, languages by id):
-```json
-{"firstName": "Jean", "lastName": "Mugisha", "phone": "0788111111",
- "vehicle": {"fleetNumber": 1}, "languages": [{"id": "<languageId>"}]}
+### 2. Backend (port 8080)
+```bash
+cd backend
+./mvnw spring-boot:run        # or: mvn spring-boot:run
+./mvnw test                   # tests use an in-memory H2 database
 ```
+Set `JWT_SECRET` (32+ characters) for anything other than local development.
 
-Tour booking (tourist by passportNumber, tour guide by id):
-```json
-{"tourDate": "2026-12-10", "destination": "Volcanoes National Park", "travellers": 2,
- "tourist": {"passportNumber": "PC123456"}, "tourGuide": {"id": "<tourGuideId>"}}
+### 3. Frontend (port 5173)
+```bash
+cd frontend
+npm install
+npm run dev
+```
+Open http://localhost:5173, sign up, then log in. Vite forwards `/api` to `http://localhost:8080`.
+
+## Authentication (SRS section 9)
+* `POST /api/auth/register` – `{fullName, email, password, confirmPassword}`; password ≥ 8 chars with a letter and a digit; email unique; stored as BCrypt hash.
+* `POST /api/auth/login` – `{email, password}` → `{token, tokenType, expiresAt, user}`. Bad credentials always return `401 "Invalid email or password"`.
+* After `app.security.max-failed-attempts` (5) consecutive failures the account is locked for `app.security.lock-duration-minutes` (15) → `429`.
+* `GET /api/auth/me`, `POST /api/auth/logout`.
+* Every other `/api/**` endpoint needs `Authorization: Bearer <token>`; a missing, invalid or expired token returns `401`.
+
+In Postman: call login, then set the collection's auth to *Bearer Token* with the returned token.
+
+## API overview (SRS sections 1–8)
+| Resource | Endpoints |
+|----------|-----------|
+| Languages | `POST /api/languages/save`, `GET /all`, `GET /unused`, `GET /{id}`, `PUT /update/{id}`, `DELETE /delete/{id}` |
+| Vehicles | `POST /api/vehicles/save`, `GET /all`, `GET /free`, `GET /{id}`, `PUT /update/{id}`, `DELETE /delete/{id}` |
+| Tourists | `POST /api/tourists/save`, `GET /all`, `GET /by-nationality?nationality=`, `GET /of-tour-guide/{guideId}`, `GET /{id}`, `PUT /update/{id}`, `DELETE /delete/{id}` |
+| Tour guides | `POST /api/tour-guides/save`, `GET /all`, `GET /by-language?name=`, `GET /{id}`, `PUT /{id}/languages/{languageId}`, `PATCH /{id}/vehicle?fleetNumber=`, `PUT /update/{id}`, `DELETE /delete/{id}` |
+| Bookings | `POST /api/tour-bookings/save`, `GET /all`, `GET /by-status?status=`, `GET /between?start=&end=`, `GET /stats/by-status`, `PATCH /cancel-day?tourGuideId=&date=`, `GET /page?page=&size=&sort=field,asc\|desc`, `GET /{id}`, `PUT /update/{id}`, `PATCH /{id}/status?status=`, `DELETE /delete/{id}` |
+| Expenses | `POST /api/tour-expenses/save?tourBookingId=`, `GET /all`, `GET /tourist/{passportNumber}`, `DELETE /delete/{id}` |
+| Dashboard | `GET /api/dashboard/summary` |
+
+Booking status flow: `BOOKED → PAID → CONDUCTED`, and `BOOKED`/`PAID → CANCELLED`. Expenses can only be recorded for `CONDUCTED` bookings.
+Validation errors come back as `400 {status, message, errors: {field: message}}`.
+
+## Frontend structure
+```
+frontend/src
+├── api/            one module per resource + client.js (fetch wrapper, JWT, error handling)
+├── context/        AuthContext (login, logout, token expiry, 401 handling)
+├── hooks/          useAsync, useForm, useNotice
+├── utils/          formatting and validation helpers
+├── components/
+│   ├── common/     Button, FormField, SelectField, Modal, ConfirmDialog, DataTable, Pagination, StatusBadge, ...
+│   ├── layout/     AppLayout, Sidebar, Topbar
+│   ├── routing/    ProtectedRoute, PublicOnlyRoute
+│   ├── auth/       AuthLayout, LoginForm, SignupForm, PasswordInput
+│   ├── dashboard/  StatCard, StatusChart
+│   └── languages/ vehicles/ tourists/ guides/ bookings/ expenses/   feature forms and tables
+└── pages/          one page per route, combines the feature components
 ```

@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>TourBookingService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">traveland-tourism-agency</a> &gt; <a href="index.source.html" class="el_package">travel.tourism.traveland_tourism_agency.service</a> &gt; <span class="el_source">TourBookingService.java</span></div><h1>TourBookingService.java</h1><pre class="source lang-java linenums">package travel.tourism.traveland_tourism_agency.service;
+
+import java.time.LocalDate;
+import java.util.EnumMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.UUID;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.stereotype.Service;
+
+import jakarta.transaction.Transactional;
+import travel.tourism.traveland_tourism_agency.domain.TourBooking;
+import travel.tourism.traveland_tourism_agency.domain.TourGuide;
+import travel.tourism.traveland_tourism_agency.domain.TourStatus;
+import travel.tourism.traveland_tourism_agency.domain.Tourist;
+import travel.tourism.traveland_tourism_agency.repository.TourBookingRepository;
+import travel.tourism.traveland_tourism_agency.repository.TourExpenseRepository;
+import travel.tourism.traveland_tourism_agency.repository.TourGuideRepository;
+import travel.tourism.traveland_tourism_agency.repository.TouristRepository;
+
+@Service 
+<span class="fc" id="L26">public class TourBookingService {</span>
+    @Autowired
+    private TourBookingRepository tourBookingRepository;
+
+    @Autowired
+    private TouristRepository touristRepository;
+
+    @Autowired
+    private TourGuideRepository tourGuideRepository;
+
+    @Autowired
+    private TourExpenseRepository tourExpenseRepository;
+
+    // the body carries &quot;tourist&quot;: {&quot;passportNumber&quot;: &quot;PC123456&quot;} and &quot;tourGuide&quot;: {&quot;id&quot;: &quot;...&quot;}
+    public String saveTourBooking(TourBooking tourBooking) {
+<span class="pc bpc" id="L41" title="1 of 2 branches missed.">        if (tourBooking.getTourist() == null) {</span>
+<span class="nc" id="L42">            return &quot;The tourist with that passportNumber does not exist&quot;;</span>
+        }
+<span class="fc" id="L44">        Optional&lt;Tourist&gt; tourist = touristRepository.findByPassportNumber(tourBooking.getTourist().getPassportNumber());</span>
+<span class="fc bfc" id="L45" title="All 2 branches covered.">        if (tourist.isEmpty()) {</span>
+<span class="fc" id="L46">            return &quot;The tourist with that passportNumber does not exist&quot;;</span>
+        }
+<span class="pc bpc" id="L48" title="2 of 4 branches missed.">        if (tourBooking.getTourGuide() == null || tourBooking.getTourGuide().getId() == null) {</span>
+<span class="nc" id="L49">            return &quot;The tour guide with that id does not exist&quot;;</span>
+        }
+<span class="fc" id="L51">        Optional&lt;TourGuide&gt; tourGuide = tourGuideRepository.findById(tourBooking.getTourGuide().getId());</span>
+<span class="fc bfc" id="L52" title="All 2 branches covered.">        if (tourGuide.isEmpty()) {</span>
+<span class="fc" id="L53">            return &quot;The tour guide with that id does not exist&quot;;</span>
+        }
+<span class="pc bpc" id="L55" title="1 of 2 branches missed.">        if (tourBooking.getTourDate().isBefore(LocalDate.now())) {</span>
+<span class="nc" id="L56">            return &quot;Tour booking date cannot be in the past&quot;;</span>
+        }
+<span class="fc bfc" id="L58" title="All 2 branches covered.">        if (tourBookingRepository.existsByTourGuideAndTourDateAndStatusNot(</span>
+<span class="fc" id="L59">                tourGuide.get(), tourBooking.getTourDate(), TourStatus.CANCELLED)) {</span>
+<span class="fc" id="L60">            return &quot;Tour guide is already booked on that date&quot;;</span>
+        }
+        // a new tour booking always starts as BOOKED, whatever the body says
+<span class="fc" id="L63">        tourBooking.setStatus(TourStatus.BOOKED);</span>
+<span class="fc" id="L64">        tourBooking.setTourist(tourist.get());</span>
+<span class="fc" id="L65">        tourBooking.setTourGuide(tourGuide.get());</span>
+<span class="fc" id="L66">        tourBookingRepository.save(tourBooking);</span>
+<span class="fc" id="L67">        return &quot;Tour booking saved successfully&quot;;</span>
+    }
+
+    public List&lt;TourBooking&gt; getAllTourBookings() {
+<span class="fc" id="L71">        return tourBookingRepository.findAll();</span>
+    }
+
+    public Optional&lt;TourBooking&gt; getTourBookingById(UUID id) {
+<span class="fc" id="L75">        return tourBookingRepository.findById(id);</span>
+    }
+
+    public List&lt;TourBooking&gt; getTourBookingsByStatus(TourStatus status) {
+<span class="fc" id="L79">        return tourBookingRepository.findByStatusOrderByTourDateAsc(status);</span>
+    }
+
+    public List&lt;TourBooking&gt; getTourBookingsBetween(LocalDate start, LocalDate end) {
+<span class="fc" id="L83">        return tourBookingRepository.findByTourDateBetweenOrderByTourDateAsc(start, end);</span>
+    }
+
+    // every status is present in the result, with 0 when there are no bookings (REQ-SF33)
+    public Map&lt;TourStatus, Long&gt; countByStatus() {
+<span class="fc" id="L88">        Map&lt;TourStatus, Long&gt; counts = new EnumMap&lt;&gt;(TourStatus.class);</span>
+<span class="fc bfc" id="L89" title="All 2 branches covered.">        for (TourStatus s : TourStatus.values()) {</span>
+<span class="fc" id="L90">            counts.put(s, 0L);</span>
+        }
+<span class="fc bfc" id="L92" title="All 2 branches covered.">        for (Object[] row : tourBookingRepository.countTourBookingsByStatus()) {</span>
+<span class="fc" id="L93">            counts.put((TourStatus) row[0], (Long) row[1]);</span>
+<span class="fc" id="L94">        }</span>
+<span class="fc" id="L95">        return counts;</span>
+    }
+
+    @Transactional
+    public String cancelTourGuideDay(UUID tourGuideId, LocalDate date) {
+<span class="fc bfc" id="L100" title="All 2 branches covered.">        if (!tourGuideRepository.existsById(tourGuideId)) {</span>
+<span class="fc" id="L101">            return &quot;The tour guide with that id does not exist&quot;;</span>
+        }
+<span class="fc" id="L103">        int count = tourBookingRepository.cancelTourGuideDay(tourGuideId, date,TourStatus.CANCELLED, TourStatus.CONDUCTED);</span>
+<span class="fc" id="L104">        return count + &quot; tour bookings cancelled&quot;;</span>
+    }
+
+    public Page&lt;TourBooking&gt; getTourBookingsPage(Pageable pageable) {
+<span class="fc" id="L108">        return tourBookingRepository.findAll(pageable);</span>
+    }
+
+    public String updateTourBooking(UUID id, TourBooking tourBooking) {
+<span class="fc" id="L112">        Optional&lt;TourBooking&gt; existing = tourBookingRepository.findById(id);</span>
+<span class="pc bpc" id="L113" title="1 of 2 branches missed.">        if (existing.isEmpty()) {</span>
+<span class="nc" id="L114">            return &quot;The tour booking with that id does not exist&quot;;</span>
+        }
+        // the status only changes through PATCH /{id}/status
+<span class="fc" id="L117">        TourBooking b = existing.get();</span>
+<span class="pc bpc" id="L118" title="1 of 2 branches missed.">        if (!tourBooking.getTourDate().equals(b.getTourDate())) {</span>
+<span class="pc bpc" id="L119" title="1 of 2 branches missed.">            if (tourBooking.getTourDate().isBefore(LocalDate.now())) {</span>
+<span class="nc" id="L120">                return &quot;Tour booking date cannot be in the past&quot;;</span>
+            }
+<span class="pc bpc" id="L122" title="2 of 4 branches missed.">            if (b.getStatus() != TourStatus.CANCELLED &amp;&amp; tourBookingRepository.existsByTourGuideAndTourDateAndStatusNot(</span>
+<span class="fc" id="L123">                    b.getTourGuide(), tourBooking.getTourDate(), TourStatus.CANCELLED)) {</span>
+<span class="nc" id="L124">                return &quot;Tour guide is already booked on that date&quot;;</span>
+            }
+        }
+<span class="fc" id="L127">        b.setTourDate(tourBooking.getTourDate());</span>
+<span class="fc" id="L128">        b.setDestination(tourBooking.getDestination());</span>
+<span class="fc" id="L129">        b.setTravellers(tourBooking.getTravellers());</span>
+<span class="fc" id="L130">        tourBookingRepository.save(b);</span>
+<span class="fc" id="L131">        return &quot;Tour booking updated successfully&quot;;</span>
+    }
+
+    public String changeStatus(UUID id, TourStatus status) {
+<span class="fc" id="L135">        Optional&lt;TourBooking&gt; tourBooking = tourBookingRepository.findById(id);</span>
+<span class="fc bfc" id="L136" title="All 2 branches covered.">        if (tourBooking.isEmpty()) {</span>
+<span class="fc" id="L137">            return &quot;The tour booking with that id does not exist&quot;;</span>
+        }
+<span class="fc" id="L139">        TourBooking b = tourBooking.get();</span>
+<span class="fc bfc" id="L140" title="All 2 branches covered.">        if (!canMove(b.getStatus(), status)) {</span>
+<span class="fc" id="L141">            return &quot;Cannot change status from &quot; + b.getStatus() + &quot; to &quot; + status;</span>
+        }
+<span class="fc" id="L143">        b.setStatus(status);</span>
+<span class="fc" id="L144">        tourBookingRepository.save(b);</span>
+<span class="fc" id="L145">        return &quot;Tour booking status updated successfully&quot;;</span>
+    }
+
+    private boolean canMove(TourStatus from, TourStatus to) {
+<span class="fc bfc" id="L149" title="All 2 branches covered.">        if (from == TourStatus.BOOKED) {</span>
+<span class="fc bfc" id="L150" title="All 4 branches covered.">            return to == TourStatus.PAID || to == TourStatus.CANCELLED;</span>
+        }
+<span class="fc bfc" id="L152" title="All 2 branches covered.">        if (from == TourStatus.PAID) {</span>
+<span class="fc bfc" id="L153" title="All 4 branches covered.">            return to == TourStatus.CONDUCTED || to == TourStatus.CANCELLED;</span>
+        }
+        // CONDUCTED and CANCELLED are final
+<span class="fc" id="L156">        return false;</span>
+    }
+
+    public String deleteTourBooking(UUID id) {
+<span class="fc" id="L160">        Optional&lt;TourBooking&gt; tourBooking = tourBookingRepository.findById(id);</span>
+<span class="pc bpc" id="L161" title="1 of 2 branches missed.">        if (tourBooking.isEmpty()) {</span>
+<span class="nc" id="L162">            return &quot;The tour booking with that id does not exist&quot;;</span>
+        }
+<span class="pc bpc" id="L164" title="1 of 2 branches missed.">        if (tourExpenseRepository.existsByTourBooking(tourBooking.get())) {</span>
+<span class="nc" id="L165">            return &quot;That tour booking has tour expenses, delete them first&quot;;</span>
+        }
+<span class="fc" id="L167">        tourBookingRepository.deleteById(id);</span>
+<span class="fc" id="L168">        return &quot;Tour booking deleted successfully&quot;;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>
